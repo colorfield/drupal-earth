@@ -1,0 +1,19 @@
+.chapter {
+  position: relative;
+  padding: 72px var(--gutter) 80px;
+  border-top: 1px solid var(--rule);
+}
+
+.chapter:first-child {
+  padding: 0;
+  border-top: 0;
+}
+
+.head {
+  margin-bottom: 32px;
+}
+
+.title {
+  margin-top: 10px;
+  font-size: clamp(28px, 3vw, 40px);
+}

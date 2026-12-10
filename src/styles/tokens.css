@@ -1,0 +1,25 @@
+:root {
+  --bg: #04070e;
+  --bg-glow: #0a1628;
+  --panel: rgba(10, 22, 40, 0.62);
+  --panel-solid: rgba(10, 22, 40, 0.86);
+  --rule: rgba(79, 180, 255, 0.24);
+  --ink: #dcebfa;
+  --muted: #6f8aa6;
+  --accent: #4fb4ff;
+  --select: #ffb454;
+  --dot: rgb(124, 200, 255);
+
+  --font-title: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-ui: 'Chakra Petch', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --header-h: 60px;
+  --gutter: 40px;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --gutter: 20px;
+  }
+}

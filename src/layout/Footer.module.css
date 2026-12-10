@@ -1,0 +1,45 @@
+.footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  align-items: baseline;
+  padding: 28px var(--gutter) 36px;
+  border-top: 1px solid var(--rule);
+  background: rgba(6, 14, 26, 0.9);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.brand {
+  margin-right: auto;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+.facts dt {
+  display: inline;
+  margin-right: 8px;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+}
+
+.facts dd {
+  display: inline;
+}
+
+.facts a {
+  color: var(--ink);
+}
