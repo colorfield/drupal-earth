@@ -81,3 +81,17 @@ test('a bar never exceeds the full width', () => {
   expect(rows()[0].querySelector('[data-bar]')).toHaveStyle({ width: '100%' })
   expect(rows()[7].querySelector('[data-bar]')).toHaveStyle({ width: `${(50 / 60) * 100}%` })
 })
+test('a bar split into parts also gives the parts as text', () => {
+  render(
+    <RankedList
+      label="Things"
+      items={items.slice(0, 2)}
+      segments={(item) => [
+        { key: '7.x', value: item.value - 20, color: 'red' },
+        { key: '8.x', value: 20, color: 'blue' },
+      ]}
+    />,
+  )
+  expect(rows()[0]).toHaveTextContent('7.x: 100, 8.x: 20')
+  expect(rows()[1]).toHaveTextContent('7.x: 90, 8.x: 20')
+})

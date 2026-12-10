@@ -26,9 +26,9 @@
 .headline {
   margin: 14px 0;
   font-size: clamp(30px, 3vw, 44px);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.08;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
 }
 
 .headline b {

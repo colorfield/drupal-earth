@@ -71,14 +71,17 @@ export function RankedList({
       )}
       <ol className={s.list} aria-label={label} onMouseLeave={() => onHover?.(null)}>
         {visible.map(({ item, rank }) => {
+          const parts = segments?.(item)
+          // The split is also given as text: colors alone say nothing to a screen reader.
+          const split = parts?.map((part) => `${part.key}: ${formatValue(part.value)}`).join(', ')
           const content = (
             <>
               <span className={s.rank}>{String(rank).padStart(2, '0')}</span>
               <span className={s.label}>{item.label}</span>
               <span className={s.value}>{formatValue(item.value)}</span>
               <span className={s.bar}>
-                {segments ? (
-                  segments(item).map((part) => (
+                {parts ? (
+                  parts.map((part) => (
                     <i
                       key={part.key}
                       data-segment={part.key}
@@ -89,6 +92,7 @@ export function RankedList({
                   <i data-bar style={{ width: share(item.value) }} />
                 )}
               </span>
+              {split && <span className="sr-only">{split}</span>}
             </>
           )
           return (
@@ -106,7 +110,9 @@ export function RankedList({
                   {content}
                 </button>
               ) : (
-                <div className={s.hit}>{content}</div>
+                <div className={s.hit} title={split}>
+                  {content}
+                </div>
               )}
             </li>
           )

@@ -42,3 +42,9 @@ test('year labels next to the highlighted year give way to it', async () => {
   expect(label(2007)).toHaveTextContent('2007')
   expect(label(2011)).not.toBeInTheDocument()
 })
+test('a year without anyone has no bar', () => {
+  const { container } = setup()
+  const lit = (year: number) => container.querySelectorAll(`g[data-year="${year}"] rect[data-lit]`)
+  expect(lit(2001).length).toBeGreaterThan(0)
+  expect(lit(2002)).toHaveLength(0)
+})

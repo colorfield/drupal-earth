@@ -18,7 +18,7 @@ pnpm build                                             # type check, then build 
 pnpm build:land                                        # regenerate src/globe/land-dots.json
 ```
 
-Types are only checked by `pnpm build`; run `npx tsc --noEmit` to check them alone. TypeScript is pinned to 6.x because typescript-eslint does not support 7 yet.
+Types are only checked by `pnpm build`; run `npx tsc --noEmit` to check them alone. TypeScript is pinned to 6.x because typescript-eslint does not support 7 yet. three.js is held at 0.182: from r183 on it warns in the console on every page load that `THREE.Clock` is deprecated, and `@react-three/fiber` 9 still creates one; raise the range once fiber has stopped.
 
 ## Data pipeline
 

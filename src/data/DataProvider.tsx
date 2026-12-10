@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { Component, createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { DataError, loadDataset } from './load'
 import type { Dataset } from './types'
 import s from './DataProvider.module.css'
@@ -6,6 +6,22 @@ import s from './DataProvider.module.css'
 const DataContext = createContext<Dataset | null>(null)
 
 type Status = { state: 'loading' } | { state: 'error'; file: string } | { state: 'ready'; dataset: Dataset }
+
+/** Something threw while the page was drawn: say so instead of leaving a blank screen. */
+class DisplayBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    if (!this.state.failed) return this.props.children
+    return (
+      <p className={s.notice} role="alert">
+        The page could not be displayed.
+      </p>
+    )
+  }
+}
 
 /** Loads the dataset once and gives it to the page; shows a notice while loading or on failure. */
 export function DataProvider({
@@ -36,7 +52,11 @@ export function DataProvider({
         The data could not be loaded (<code>{status.file}</code>).
       </p>
     )
-  return <DataContext.Provider value={status.dataset}>{children}</DataContext.Provider>
+  return (
+    <DisplayBoundary>
+      <DataContext.Provider value={status.dataset}>{children}</DataContext.Provider>
+    </DisplayBoundary>
+  )
 }
 
 export function useData(): Dataset {

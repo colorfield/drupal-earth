@@ -1,5 +1,5 @@
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
-import { useLayoutEffect, useMemo, useRef, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from 'react'
 import {
   AdditiveBlending,
   Color,
@@ -155,7 +155,20 @@ export function Columns({
       mesh.instanceMatrix.needsUpdate = true
       mesh.computeBoundingSphere()
     }
-  }, [countries, heights])
+    // The hit mesh is a new object each time the globe becomes interactive again.
+  }, [countries, heights, interactive])
+
+  // The hit mesh leaves without a pointer-out when the globe moves aside: release what it pointed at.
+  useEffect(() => {
+    if (!interactive) return
+    return () => {
+      const code = pointingRef.current
+      if (!code) return
+      pointingRef.current = null
+      const { hover, setHover } = useStore.getState()
+      if (hover?.kind === 'country' && hover.code === code) setHover(null)
+    }
+  }, [interactive, pointingRef])
 
   useFrame(({ viewport }) => {
     if (heads.current) heads.current.uniforms.uDpr.value = viewport.dpr

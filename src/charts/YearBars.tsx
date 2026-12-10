@@ -63,7 +63,7 @@ export function YearBars({
         {data.map((d, i) => {
           const isActive = d.year === active.year
           const barHeight = yScale(0) - yScale(d.count)
-          const segments = Math.max(1, Math.round(barHeight / SEGMENT))
+          const segments = d.count > 0 ? Math.max(1, Math.round(barHeight / SEGMENT)) : 0
           const x = xScale(d.year)!
           return (
             <g
@@ -87,6 +87,7 @@ export function YearBars({
               {Array.from({ length: segments }, (_, k) => (
                 <rect
                   key={k}
+                  data-lit
                   x={x}
                   y={yScale(0) - (k + 1) * SEGMENT + 2}
                   width={xScale.bandwidth()}
