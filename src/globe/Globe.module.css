@@ -1,0 +1,184 @@
+.globe {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.globe canvas {
+  touch-action: pan-y;
+}
+
+.globe[data-dragging] {
+  cursor: grabbing;
+}
+
+.globe[data-interactive='false'] {
+  cursor: default;
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Square frame around the globe that carries the brackets and readouts. */
+.hud {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* Half the shorter side of the canvas, less a margin: just outside the glow. */
+  width: calc(100cqmin - 28px);
+  height: calc(100cqmin - 28px);
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(79, 180, 255, 0.9);
+  transition: opacity 0.4s;
+}
+
+.bracket {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1.4px solid rgba(79, 180, 255, 0.75);
+}
+
+.bracket[data-corner='tl'] {
+  left: 0;
+  top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.bracket[data-corner='tr'] {
+  right: 0;
+  top: 0;
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.bracket[data-corner='br'] {
+  right: 0;
+  bottom: 0;
+  border-left: 0;
+  border-top: 0;
+}
+
+.bracket[data-corner='bl'] {
+  left: 0;
+  bottom: 0;
+  border-right: 0;
+  border-top: 0;
+}
+
+.coords {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  display: flex;
+  gap: 18px;
+  white-space: nowrap;
+}
+
+.coverage {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  white-space: nowrap;
+}
+
+/* A label anchored to a point of the globe; the scene moves it every frame. */
+.anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+  font-family: var(--font-mono);
+}
+
+.leader {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 144px;
+  height: 24px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--select);
+  stroke-width: 1;
+  transform-origin: left;
+}
+
+.name,
+.count {
+  position: absolute;
+  left: 28px;
+  white-space: nowrap;
+  text-shadow: 0 0 6px var(--bg);
+}
+
+.name {
+  bottom: 29px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.count {
+  top: -19px;
+  font-size: 11px;
+  color: var(--select);
+}
+
+.anchor[data-side='left'] .leader {
+  transform: scaleX(-1);
+}
+
+.anchor[data-side='left'] .name,
+.anchor[data-side='left'] .count {
+  left: auto;
+  right: 28px;
+}
+
+.km {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--select);
+  text-shadow: 0 0 8px var(--bg);
+}
+
+.place {
+  position: absolute;
+  left: 12px;
+  top: -8px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-shadow: 0 0 6px var(--bg);
+}
+
+.anchor[data-side='left'] .place {
+  left: auto;
+  right: 12px;
+}

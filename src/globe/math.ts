@@ -60,3 +60,21 @@ export function facing(yaw: number, pitch: number): { lat: number; lon: number }
   const lon = (((-yaw / DEG + 180) % 360) + 360) % 360 - 180
   return { lat: pitch / DEG, lon }
 }
+
+export function vec3ToLatLon(v: Vec3): { lat: number; lon: number } {
+  const radius = Math.hypot(...v)
+  return { lat: Math.asin(v[1] / radius) / DEG, lon: Math.atan2(v[0], v[2]) / DEG }
+}
+
+/** How far above the center of the view the middle of the arc sits, so the arc is seen bowing. */
+const ARC_OFFSET = 34
+const ARC_MAX_PITCH = 55
+
+/** Rotation of the globe that shows the arc between two places. */
+export function arcRotation(
+  a: { lat: number; lon: number },
+  b: { lat: number; lon: number },
+): { yaw: number; pitch: number } {
+  const middle = vec3ToLatLon(arcPoints(a, b, 2, 0)[1])
+  return { yaw: -middle.lon * DEG, pitch: clamp(middle.lat - ARC_OFFSET, -ARC_MAX_PITCH, ARC_MAX_PITCH) * DEG }
+}

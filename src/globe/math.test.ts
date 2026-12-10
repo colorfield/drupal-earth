@@ -1,4 +1,15 @@
-import { arcPoints, columnHeight, DEG, facing, latLonToVec3, rotationFor, shortestAngle, type Vec3 } from './math'
+import {
+  arcPoints,
+  arcRotation,
+  columnHeight,
+  DEG,
+  facing,
+  latLonToVec3,
+  rotationFor,
+  shortestAngle,
+  vec3ToLatLon,
+  type Vec3,
+} from './math'
 
 test('latLonToVec3 axes', () => {
   expect(latLonToVec3(0, 0)).toEqual([0, 0, 1])
@@ -35,4 +46,15 @@ test('rotationFor brings a country to the front, a little above center', () => {
 test('shortestAngle takes the short way round', () => {
   expect(shortestAngle(170 * DEG, -170 * DEG)).toBeCloseTo(20 * DEG)
   expect(shortestAngle(-170 * DEG, 170 * DEG)).toBeCloseTo(-20 * DEG)
+})
+test('vec3ToLatLon reverses latLonToVec3', () => {
+  const back = vec3ToLatLon(latLonToVec3(35, 105, 1.2))
+  expect(back.lat).toBeCloseTo(35)
+  expect(back.lon).toBeCloseTo(105)
+})
+test('arcRotation faces the middle of the arc, tilted so the arc bows', () => {
+  const r = arcRotation({ lat: 0, lon: 0 }, { lat: 0, lon: 90 })
+  expect(r.yaw).toBeCloseTo(-45 * DEG)
+  expect(r.pitch).toBeCloseTo(-34 * DEG)
+  expect(arcRotation({ lat: -60, lon: 10 }, { lat: -60, lon: 12 }).pitch).toBeCloseTo(-55 * DEG)
 })
