@@ -1,51 +1,64 @@
 {
-  "name": "drupal-diversity",
-  "version": "1.0.0",
+  "name": "drupal-earth",
+  "version": "2.0.0",
   "description": "Data visualization based on the Drupal.org API",
   "private": true,
-  "dependencies": {
-    "@nivo/bar": "^0.60.1",
-    "@nivo/generators": "^0.60.0",
-    "@nivo/line": "^0.60.1",
-    "@nivo/pie": "^0.60.0",
-    "@testing-library/jest-dom": "^4.2.4",
-    "@testing-library/react": "^9.3.2",
-    "@testing-library/user-event": "^7.1.2",
-    "bulma": "^0.8.0",
-    "bulma-extensions": "^6.2.7",
-    "d3": "^5.14.2",
-    "d3-dsv": "^1.2.0",
-    "nprogress": "^0.2.0",
-    "polished": "^3.4.2",
-    "react": "^16.12.0",
-    "react-animated-number": "^0.4.4",
-    "react-dom": "^16.12.0",
-    "react-globe.gl": "^2.4.4",
-    "react-helmet": "^5.2.1",
-    "react-router-dom": "^5.1.2",
-    "react-scripts": "3.3.0",
-    "react-tabs": "^3.1.0",
-    "styled-components": "^4.4.1"
+  "type": "module",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=24"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "build:land": "tsx scripts/build-land-dots.ts"
   },
-  "eslintConfig": {
-    "extends": "react-app"
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/d3-geo": "^3.1.1",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@types/topojson-client": "^3.1.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "d3-geo": "^3.1.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^31.1.0",
+    "prettier": "^3.10.2",
+    "topojson-client": "^3.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "world-atlas": "^2.0.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
     ]
   }
 }

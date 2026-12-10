@@ -1,0 +1,7 @@
+build
+coverage
+pnpm-lock.yaml
+public/data
+data
+docs
+src/globe/land-dots.json
