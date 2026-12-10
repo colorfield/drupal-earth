@@ -12,8 +12,10 @@ import { Callout } from './scene/Callout'
 import { Columns } from './scene/Columns'
 import { FOV } from './scene/constants'
 import { Earth } from './scene/Earth'
+import { PlacementContext } from './scene/placement'
 import { Rig } from './scene/Rig'
 import { Stars } from './scene/Stars'
+import type { Placement } from './stage'
 import s from './Globe.module.css'
 
 export interface GlobeProps {
@@ -25,6 +27,8 @@ export interface GlobeProps {
   autoRotate: boolean
   /** True when off-screen or in a hidden tab: rendering stops. */
   paused: boolean
+  /** Where to draw the globe in the canvas, read every frame. Without it the globe fills the canvas. */
+  placementRef?: RefObject<Placement | null>
 }
 
 type LatLon = { lat: number; lon: number }
@@ -60,12 +64,18 @@ function HudFrame({
 }
 
 /** The 3D globe: land, columns per country, the distance arc, and the labels drawn over the canvas. */
-export default function Globe({ countries, distance, interactive, autoRotate, paused }: GlobeProps) {
+export default function Globe({
+  countries,
+  distance,
+  interactive,
+  autoRotate,
+  paused,
+  placementRef,
+}: GlobeProps) {
   const hover = useStore((state) => state.hover)
   const pinned = useStore((state) => state.pinned)
   const arcOn = useStore((state) => state.arc)
   const reduced = useReducedMotion()
-  const [dragging, setDragging] = useState(false)
 
   const pointingRef = useRef<string | null>(null)
   const reportRef = useRef<Report | null>(null)
@@ -95,7 +105,7 @@ export default function Globe({ countries, distance, interactive, autoRotate, pa
   const showArc = interactive && arcOn && arc !== null
 
   return (
-    <div className={s.globe} data-interactive={interactive} data-dragging={dragging || undefined}>
+    <div className={s.globe} data-interactive={interactive}>
       <Canvas
         flat
         dpr={[1, 2]}
@@ -104,21 +114,22 @@ export default function Globe({ countries, distance, interactive, autoRotate, pa
         camera={{ fov: FOV, near: 0.1, far: 50, position: [0, 0, 5] }}
       >
         <Stars />
-        <Rig
-          countries={countries}
-          arcRotation={arc?.rotation ?? null}
-          interactive={interactive}
-          autoRotate={autoRotate}
-          instant={reduced}
-          pointingRef={pointingRef}
-          reportRef={reportRef}
-          onDragging={setDragging}
-        >
-          <Earth blocking={interactive} />
-          <Columns countries={countries} interactive={interactive} pointingRef={pointingRef} />
-          {showArc && <Arc from={arc.from} to={arc.to} instant={reduced} labels={arcLabels} />}
-          {interactive && <Callout country={selected} max={totals.max} labelRef={calloutRef} />}
-        </Rig>
+        <PlacementContext value={placementRef ?? null}>
+          <Rig
+            countries={countries}
+            arcRotation={arc?.rotation ?? null}
+            interactive={interactive}
+            autoRotate={autoRotate}
+            instant={reduced}
+            pointingRef={pointingRef}
+            reportRef={reportRef}
+          >
+            <Earth blocking={interactive} />
+            <Columns countries={countries} interactive={interactive} pointingRef={pointingRef} />
+            {showArc && <Arc from={arc.from} to={arc.to} instant={reduced} labels={arcLabels} />}
+            {interactive && <Callout country={selected} max={totals.max} labelRef={calloutRef} />}
+          </Rig>
+        </PlacementContext>
         <Atmosphere />
       </Canvas>
       {interactive && (

@@ -3,7 +3,6 @@
   inset: 0;
   container-type: size;
   overflow: hidden;
-  cursor: grab;
   touch-action: pan-y;
   user-select: none;
 }
@@ -12,12 +11,7 @@
   touch-action: pan-y;
 }
 
-.globe[data-dragging] {
-  cursor: grabbing;
-}
-
 .globe[data-interactive='false'] {
-  cursor: default;
   pointer-events: none;
 }
 
@@ -25,16 +19,20 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* The readouts and labels leave as the globe starts moving aside. */
+  opacity: calc(1 - 3 * var(--aside, 0));
 }
 
-/* Square frame around the globe that carries the brackets and readouts. */
+/*
+ * Square frame around the globe that carries the brackets and readouts: the globe's box, less a
+ * margin, just outside the glow. The stage says where the globe is; alone, it fills the canvas.
+ */
 .hud {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  /* Half the shorter side of the canvas, less a margin: just outside the glow. */
-  width: calc(100cqmin - 28px);
-  height: calc(100cqmin - 28px);
+  left: var(--globe-x, 50%);
+  top: var(--globe-y, 50%);
+  width: calc(var(--globe-box, 100cqmin) - 28px);
+  height: calc(var(--globe-box, 100cqmin) - 28px);
   transform: translate(-50%, -50%);
   font-family: var(--font-mono);
   font-size: 11px;

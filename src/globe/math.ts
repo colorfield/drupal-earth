@@ -74,14 +74,40 @@ export function vec3ToLatLon(v: Vec3): { lat: number; lon: number } {
 const ARC_OFFSET = 34
 const ARC_MAX_PITCH = 55
 
-/** Rotation of the globe that shows the arc between two places. */
+/**
+ * Rotation of the globe that shows the arc between two places. The view tips about the line
+ * joining the two ends, so both stay as far from the limb as each other: the ends of a nearly
+ * antipodal arc are both on the limb, and tipping any other way hides one of them.
+ */
 export function arcRotation(
   a: { lat: number; lon: number },
   b: { lat: number; lon: number },
 ): { yaw: number; pitch: number } {
-  const middle = vec3ToLatLon(arcPoints(a, b, 2, 0)[1])
-  return {
-    yaw: -middle.lon * DEG,
-    pitch: clamp(middle.lat - ARC_OFFSET, -ARC_MAX_PITCH, ARC_MAX_PITCH) * DEG,
+  const [from, middle, to] = arcPoints(a, b, 2, 0)
+  const at = vec3ToLatLon(middle)
+  // The pole of the arc's great circle: tipping toward it keeps both ends at the same distance.
+  const pole: Vec3 = [
+    from[1] * to[2] - from[2] * to[1],
+    from[2] * to[0] - from[0] * to[2],
+    from[0] * to[1] - from[1] * to[0],
+  ]
+  const length = Math.hypot(...pole)
+  if (length > 1e-9) {
+    const tipped = [1, -1].map((side) =>
+      vec3ToLatLon(
+        middle.map(
+          (value, k) =>
+            value * Math.cos(ARC_OFFSET * DEG) + ((side * pole[k]) / length) * Math.sin(ARC_OFFSET * DEG),
+        ) as Vec3,
+      ),
+    )
+    // The side that leaves the middle of the arc in the upper half of the view.
+    const center = tipped[0].lat < tipped[1].lat ? tipped[0] : tipped[1]
+    const sameSide = Math.abs(shortestAngle(center.lon * DEG, at.lon * DEG)) < Math.PI / 2
+    if (sameSide && Math.abs(center.lat) <= ARC_MAX_PITCH) {
+      return { yaw: -center.lon * DEG, pitch: center.lat * DEG }
+    }
   }
+  // Too close to a pole for that: tip straight down from the middle, as far as allowed.
+  return { yaw: -at.lon * DEG, pitch: clamp(at.lat - ARC_OFFSET, -ARC_MAX_PITCH, ARC_MAX_PITCH) * DEG }
 }

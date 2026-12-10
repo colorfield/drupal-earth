@@ -9,6 +9,11 @@
   border-top: 0;
 }
 
+/* No rule under the hero: the globe crosses that edge as it moves aside. */
+.chapter:first-child + .chapter {
+  border-top: 0;
+}
+
 .head {
   margin-bottom: 32px;
 }

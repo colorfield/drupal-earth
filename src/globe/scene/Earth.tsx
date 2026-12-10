@@ -3,7 +3,8 @@ import { useMemo, useRef } from 'react'
 import { Color, type ShaderMaterial } from 'three'
 import dots from '../land-dots.json'
 import { latLonToVec3 } from '../math'
-import { COLORS, radiusPx } from './constants'
+import { COLORS } from './constants'
+import { usePlacement } from './placement'
 
 function landPositions(): Float32Array {
   const out = new Float32Array((dots.length / 2) * 3)
@@ -85,9 +86,11 @@ export function Earth({ blocking }: { blocking: boolean }) {
     [],
   )
   const positions = useMemo(() => ({ land: landPositions(), graticule: graticulePositions() }), [])
+  const place = usePlacement()
 
   useFrame(({ size, viewport }) => {
-    if (land.current) land.current.uniforms.uSize.value = Math.max(1.15, radiusPx(size) / 230) * viewport.dpr
+    if (land.current)
+      land.current.uniforms.uSize.value = Math.max(1.15, place(size).radius / 230) * viewport.dpr
   })
 
   // The sphere takes the pointer events that reach it, so columns on the far side stay out of reach.

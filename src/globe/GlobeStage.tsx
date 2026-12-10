@@ -11,15 +11,9 @@ import { createPortal } from 'react-dom'
 import { useData } from '../data/DataProvider'
 import { useReducedMotion } from '../ui/hooks'
 import type { GlobeProps } from './Globe'
-import { ambientProgress, stageLayout } from './stage'
+import { ambientProgress, easeToward, FILL, stageLayout, stagePlacement, type Placement } from './stage'
 import { hasWebGL } from './webgl'
 import s from './GlobeStage.module.css'
-
-/**
- * How far the canvas extends beyond the slot on each side, in pixels: the margin the readout
- * frame keeps from the canvas edge, so the frame lines up with the slot.
- */
-const BLEED = 14
 
 /** The page works without the globe: if the 3D scene throws, it is simply removed. */
 class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -38,9 +32,10 @@ function subscribeResize(onChange: () => void) {
 }
 
 /**
- * Loads the globe after the first paint and places it: behind the content on wide screens, where
- * it moves aside and dims once the Geography chapter has scrolled away, or inside the chapter's
- * slot on small screens and under reduced motion. Renders nothing without WebGL.
+ * Loads the globe after the first paint and places it: on a canvas that covers the viewport
+ * behind the content on wide screens, where the globe glides aside and dims once the Geography
+ * chapter has scrolled away, or inside the chapter's slot on small screens and under reduced
+ * motion. Renders nothing without WebGL.
  */
 export function GlobeStage() {
   const { countries, meta } = useData()
@@ -55,6 +50,7 @@ export function GlobeStage() {
   const [tabHidden, setTabHidden] = useState(false)
   const [slotInView, setSlotInView] = useState(true)
   const frame = useRef<HTMLDivElement>(null)
+  const placement = useRef<Placement | null>(null)
   const slot = loaded?.slot ?? null
 
   useEffect(() => {
@@ -86,32 +82,49 @@ export function GlobeStage() {
     return () => observer.disconnect()
   }, [layout, slot])
 
-  // Fixed: follow the slot horizontally, and the scroll position for the move aside.
+  // Fixed: the globe sits on the slot, then glides aside as the Geography chapter scrolls away.
   useEffect(() => {
     if (layout !== 'fixed' || !loaded) return
     const geography = document.getElementById('geography')
     let request = 0
-    const update = () => {
+    let last = 0
+    let shown: number | null = null
+    const tick = (now: number) => {
       request = 0
       const element = frame.current
       if (!element) return
-      const progress = geography
+      const target = geography
         ? ambientProgress(geography.getBoundingClientRect().bottom, window.innerHeight)
         : 0
+      // The first placement is immediate; after that the globe trails the scroll position.
+      shown =
+        shown === null
+          ? target
+          : easeToward(shown, target, last ? Math.min(0.1, (now - last) / 1000) : 1 / 60)
+      const stage = element.getBoundingClientRect()
       const rect = slot?.getBoundingClientRect()
-      if (rect) {
-        element.style.left = `${rect.left - BLEED}px`
-        element.style.width = `${rect.width + 2 * BLEED}px`
-      }
-      element.style.setProperty('--progress', progress.toFixed(3))
+      const at = stagePlacement({
+        slot: rect ? { left: rect.left - stage.left, width: rect.width } : { left: 0, width: stage.width },
+        stage,
+        progress: shown,
+      })
+      placement.current = at
+      // The readout frame and the labels, which are DOM elements, follow through these.
+      element.style.setProperty('--globe-x', `${at.x.toFixed(1)}px`)
+      element.style.setProperty('--globe-y', `${at.y.toFixed(1)}px`)
+      element.style.setProperty('--globe-box', `${((2 * at.radius) / FILL).toFixed(1)}px`)
+      element.style.setProperty('--aside', at.aside.toFixed(3))
+      element.style.opacity = at.opacity.toFixed(3)
       // Panels turn more opaque as soon as the globe starts moving behind them.
-      document.documentElement.toggleAttribute('data-ambient', progress > 0)
-      setAmbient(progress >= 0.5)
+      document.documentElement.toggleAttribute('data-ambient', shown > 0)
+      setAmbient(shown >= 0.5)
+      last = shown === target ? 0 : now
+      if (shown !== target) request = requestAnimationFrame(tick)
     }
     const schedule = () => {
-      request ||= requestAnimationFrame(update)
+      request ||= requestAnimationFrame(tick)
     }
-    schedule()
+    tick(performance.now())
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
     return () => {
@@ -119,6 +132,7 @@ export function GlobeStage() {
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
       document.documentElement.removeAttribute('data-ambient')
+      placement.current = null
     }
   }, [layout, loaded, slot])
 
@@ -132,6 +146,7 @@ export function GlobeStage() {
       interactive={inline || !ambient}
       autoRotate={!reducedMotion}
       paused={tabHidden || (inline && !slotInView)}
+      placementRef={inline ? undefined : placement}
     />
   )
 

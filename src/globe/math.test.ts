@@ -58,3 +58,18 @@ test('arcRotation faces the middle of the arc, tilted so the arc bows', () => {
   expect(r.pitch).toBeCloseTo(-34 * DEG)
   expect(arcRotation({ lat: -60, lon: 10 }, { lat: -60, lon: 12 }).pitch).toBeCloseTo(-55 * DEG)
 })
+test('arcRotation keeps both ends of a nearly antipodal arc in view', () => {
+  const argentina = { lat: -34, lon: -64 }
+  const china = { lat: 35, lon: 105 }
+  const r = arcRotation(argentina, china)
+  const center = facing(r.yaw, r.pitch)
+  const view = latLonToVec3(center.lat, center.lon)
+  const toward = (place: { lat: number; lon: number }) =>
+    latLonToVec3(place.lat, place.lon).reduce((sum, value, k) => sum + value * view[k], 0)
+  // Cosine of the angle between the center of the view and each end: both close to the limb,
+  // neither behind it, and the middle of the arc in the upper half.
+  expect(toward(argentina)).toBeGreaterThan(-0.05)
+  expect(toward(china)).toBeGreaterThan(-0.05)
+  expect(Math.abs(toward(argentina) - toward(china))).toBeLessThan(0.02)
+  expect(center.lat).toBeLessThan(vec3ToLatLon(arcPoints(argentina, china, 2, 0)[1]).lat)
+})

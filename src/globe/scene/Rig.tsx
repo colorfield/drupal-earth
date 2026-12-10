@@ -4,7 +4,8 @@ import type { Group } from 'three'
 import type { CountryStat } from '../../data/types'
 import { activeSelection, useStore } from '../../state/store'
 import { DEG, facing, rotationFor, shortestAngle } from '../math'
-import { FILL, FOV, radiusPx } from './constants'
+import { FOV } from './constants'
+import { usePlacement } from './placement'
 
 const START = { lat: 22, lon: 12 }
 const SPIN = 3 * DEG // per second
@@ -13,6 +14,8 @@ const MAX_DRAG_PITCH = 65 * DEG
 const DRAG_SLOP = 4
 /** Idle time after a drag before the globe starts turning again. */
 const RESUME_MS = 2500
+/** How far from the globe's center a drag can start, in radii: the globe and its glow. */
+const GRAB_REACH = 1.2
 const REPORT_MS = 200
 
 type Rotation = { yaw: number; pitch: number }
@@ -29,7 +32,6 @@ export function Rig({
   instant,
   pointingRef,
   reportRef,
-  onDragging,
   children,
 }: {
   countries: CountryStat[]
@@ -44,7 +46,6 @@ export function Rig({
   pointingRef: RefObject<string | null>
   /** Receives the coordinates facing the viewer, a few times per second. */
   reportRef: RefObject<((at: { lat: number; lon: number }) => void) | null>
-  onDragging: (dragging: boolean) => void
   children: ReactNode
 }) {
   const group = useRef<Group>(null)
@@ -58,19 +59,29 @@ export function Rig({
     cancelled: false,
   })
   const canvas = useThree((state) => state.gl.domElement)
+  const place = usePlacement()
   const byCode = useMemo(() => new Map(countries.map((country) => [country.code, country])), [countries])
 
   useEffect(() => {
     if (!interactive) return
     const dragging = () => (drag.current?.travelled ?? 0) > DRAG_SLOP
+    const placed = () => place({ width: canvas.clientWidth, height: canvas.clientHeight })
+    // The canvas is larger than the globe: only the globe can be grabbed.
+    const within = (event: PointerEvent) => {
+      const at = placed()
+      return Math.hypot(event.offsetX - at.x, event.offsetY - at.y) < at.radius * GRAB_REACH
+    }
     const down = (event: PointerEvent) => {
-      if (event.button !== 0) return
+      if (event.button !== 0 || !within(event)) return
       drag.current = { x: event.clientX, y: event.clientY, travelled: 0 }
       canvas.setPointerCapture(event.pointerId)
     }
     const move = (event: PointerEvent) => {
       const state = drag.current
-      if (!state) return
+      if (!state) {
+        canvas.style.cursor = within(event) ? 'grab' : ''
+        return
+      }
       const dx = event.clientX - state.x
       const dy = event.clientY - state.y
       const wasDragging = dragging()
@@ -82,21 +93,19 @@ export function Rig({
       if (!dragging()) return
       if (!wasDragging) {
         frame.current.cancelled = true
-        onDragging(true)
+        canvas.style.cursor = 'grabbing'
       }
       // The surface follows the pointer.
-      const radius = radiusPx({ width: canvas.clientWidth, height: canvas.clientHeight })
+      const { radius } = placed()
       const next = rotation.current.pitch + dy / radius
       rotation.current.yaw += dx / radius
       rotation.current.pitch = Math.min(MAX_DRAG_PITCH, Math.max(-MAX_DRAG_PITCH, next))
     }
     const up = (event: PointerEvent) => {
       if (!drag.current) return
-      if (dragging()) {
-        frame.current.released = performance.now()
-        onDragging(false)
-      }
+      if (dragging()) frame.current.released = performance.now()
       drag.current = null
+      canvas.style.cursor = within(event) ? 'grab' : ''
       if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId)
     }
     canvas.addEventListener('pointerdown', down)
@@ -108,8 +117,9 @@ export function Rig({
       canvas.removeEventListener('pointermove', move)
       canvas.removeEventListener('pointerup', up)
       canvas.removeEventListener('pointercancel', up)
+      canvas.style.cursor = ''
     }
-  }, [canvas, interactive, onDragging])
+  }, [canvas, interactive, place])
 
   useFrame(({ camera, size }) => {
     if (!group.current) return
@@ -118,9 +128,19 @@ export function Rig({
     const dt = Math.min(0.1, (now - (state.last || now)) / 1000)
     state.last = now
 
-    // The globe's diameter takes a fixed share of the canvas's shorter side.
-    const share = FILL * Math.tan((FOV * DEG) / 2) * Math.min(1, size.width / size.height)
+    // The camera's distance gives the globe its radius on screen. Its position on screen comes
+    // from shifting the view, which keeps it a circle wherever it is drawn.
+    const at = place(size)
+    const share = ((2 * at.radius) / size.height) * Math.tan((FOV * DEG) / 2)
     camera.position.set(0, 0, 1 / Math.sin(Math.atan(share)))
+    camera.setViewOffset(
+      size.width,
+      size.height,
+      size.width / 2 - at.x,
+      size.height / 2 - at.y,
+      size.width,
+      size.height,
+    )
 
     const store = useStore.getState()
     const selection = interactive ? activeSelection(store) : null
