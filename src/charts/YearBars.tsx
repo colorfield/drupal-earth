@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { formatNumber } from '../data/format'
 import type { YearCount } from '../data/types'
 import { useInView, useWidth } from '../ui/hooks'
+import { showsLabel } from './colors'
 import s from './charts.module.css'
 
 const MARGIN = { top: 14, right: 12, bottom: 30, left: 44 }
@@ -28,6 +29,7 @@ export function YearBars({ label, data, height = 290 }: { label: string; data: Y
   const labelEvery = Math.ceil(data.length / Math.max(2, Math.floor((width - MARGIN.left - MARGIN.right) / 56)))
 
   if (!active) return null
+  const activeIndex = data.indexOf(active)
   return (
     <div ref={ref} className={s.chart} data-visible={visible || undefined}>
       <p className={s.readout} data-readout aria-live="polite">
@@ -63,7 +65,7 @@ export function YearBars({ label, data, height = 290 }: { label: string; data: Y
               {Array.from({ length: segments }, (_, k) => (
                 <rect key={k} x={x} y={yScale(0) - (k + 1) * SEGMENT + 2} width={xScale.bandwidth()} height={SEGMENT - 2} opacity={0.45 + 0.55 * (k / segments)} />
               ))}
-              {(i % labelEvery === 0 || isActive) && (
+              {showsLabel(i, labelEvery, activeIndex) && (
                 <text className={s.tickLabel} x={x + xScale.bandwidth() / 2} y={height - 8} textAnchor="middle" data-active={isActive || undefined}>
                   {d.year}
                 </text>

@@ -28,6 +28,10 @@ test('regions', () => {
     ['Africa', 41],
   ])
 })
+test('joined by year has every year of its range, also those when nobody joined', () => {
+  expect(ds.joined.map((y) => y.year)).toEqual(Array.from({ length: 20 }, (_, i) => 2001 + i))
+  expect(ds.joined.find((y) => y.year === 2002)).toEqual({ year: 2002, count: 0, cumulative: 25 })
+})
 test('joined by year carries a cumulative total', () => {
   expect(ds.joined.find((y) => y.year === 2008)).toEqual({ year: 2008, count: 655, cumulative: 1735 })
   expect(ds.joined.at(-1)!.cumulative).toBe(5419)

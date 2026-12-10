@@ -67,11 +67,17 @@ function regionTotals(countries: CountryStat[]): RankedItem[] {
 }
 
 function joinedByYear(years: Record<string, number>): YearCount[] {
+  const known = Object.keys(years).map(Number)
+  if (known.length === 0) return []
+  // Every year of the range, so a year when nobody joined still has its place on the axis.
+  const first = Math.min(...known)
+  const last = Math.max(...known)
   let cumulative = 0
-  return Object.entries(years)
-    .map(([year, count]) => ({ year: Number(year), count }))
-    .sort((a, b) => a.year - b.year)
-    .map(({ year, count }) => ({ year, count, cumulative: (cumulative += count) }))
+  return Array.from({ length: last - first + 1 }, (_, i) => {
+    const year = first + i
+    const count = years[year] ?? 0
+    return { year, count, cumulative: (cumulative += count) }
+  })
 }
 
 /** Merges spellings that differ only by case or surrounding spaces, labeled by the most used one. */

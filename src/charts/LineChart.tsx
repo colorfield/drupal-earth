@@ -3,7 +3,7 @@ import { area, curveMonotoneX, line } from 'd3-shape'
 import { useId, useRef, useState, type CSSProperties } from 'react'
 import { formatNumber } from '../data/format'
 import { useInView, useWidth } from '../ui/hooks'
-import { versionRamp } from './colors'
+import { showsLabel, versionRamp } from './colors'
 import s from './charts.module.css'
 
 const MARGIN = { top: 14, right: 52, bottom: 30, left: 44 }
@@ -51,6 +51,7 @@ export function LineChart({
     .curve(curveMonotoneX)
     .y0(yScale(0))
 
+  const activeIndex = activeX === null ? null : x.indexOf(activeX)
   const tipLeft = activeX === null ? 0 : xScale(activeX)!
   return (
     <div ref={ref} className={s.chart} data-visible={visible || undefined}>
@@ -81,8 +82,8 @@ export function LineChart({
         ))}
         {x.map(
           (year, i) =>
-            (i % labelEvery === 0 || year === activeX) && (
-              <text key={year} className={s.tickLabel} x={xScale(year)} y={height - 8} textAnchor="middle" data-active={year === activeX || undefined}>
+            showsLabel(i, labelEvery, activeIndex) && (
+              <text key={year} data-tick className={s.tickLabel} x={xScale(year)} y={height - 8} textAnchor="middle" data-active={year === activeX || undefined}>
                 {year}
               </text>
             ),

@@ -44,3 +44,15 @@ test('shows the values of the year pointed at', async () => {
   expect(tip).toHaveTextContent('8.x30')
   expect(tip).toHaveTextContent('9.x5')
 })
+test('year labels next to the year pointed at give way to it', async () => {
+  const years = Array.from({ length: 30 }, (_, i) => 1990 + i)
+  const { container } = render(
+    <LineChart label="Long" x={years} series={[{ key: 'a', label: 'a', values: years.map((_, i) => i + 1) }]} />,
+  )
+  const labels = () => [...container.querySelectorAll('text[data-tick]')].map((node) => node.textContent)
+  expect(labels()).toContain('1990')
+  expect(labels()).not.toContain('1991')
+  await userEvent.hover(container.querySelector('rect[data-year="1991"]')!)
+  expect(labels()).toContain('1991')
+  expect(labels()).not.toContain('1990')
+})

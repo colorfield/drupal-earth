@@ -9,7 +9,7 @@ const setup = () => render(<YearBars label="Joined by year" data={data} />)
 test('draws one bar per year', () => {
   const { container } = setup()
   expect(screen.getByRole('img', { name: 'Joined by year' })).toBeInTheDocument()
-  expect(container.querySelectorAll('g[data-year]')).toHaveLength(19)
+  expect(container.querySelectorAll('g[data-year]')).toHaveLength(20)
 })
 test('reads out the peak year by default', () => {
   const { container } = setup()
@@ -30,6 +30,15 @@ test('reads out the year pointed at or focused', async () => {
 test('offers the values as a table to screen readers', () => {
   const { container } = setup()
   const rows = within(container.querySelector('table.sr-only') as HTMLElement).getAllByRole('row')
-  expect(rows).toHaveLength(20)
+  expect(rows).toHaveLength(21)
   expect(rows.find((r) => r.textContent!.startsWith('2008'))).toHaveTextContent('20086551,735')
+})
+test('year labels next to the highlighted year give way to it', async () => {
+  const { container } = setup()
+  const label = (year: number) => container.querySelector(`g[data-year="${year}"] text`)
+  expect(label(2008)).toHaveTextContent('2008')
+  expect(label(2007)).not.toBeInTheDocument()
+  await userEvent.hover(container.querySelector('g[data-year="2012"]')!)
+  expect(label(2007)).toHaveTextContent('2007')
+  expect(label(2011)).not.toBeInTheDocument()
 })

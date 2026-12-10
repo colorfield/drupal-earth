@@ -1,0 +1,30 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+  display: grid;
+}
+
+/* The industries list flows in two columns, read top to bottom. */
+.columns ol {
+  columns: 2;
+  column-gap: 32px;
+}
+
+.columns li {
+  break-inside: avoid;
+}
+
+@media (max-width: 899px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .columns ol {
+    columns: 1;
+  }
+}
