@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useData } from '../data/DataProvider'
 import { snapshotLabel } from '../data/format'
 import { CHAPTERS, useStore } from '../state/store'
+import { Logo } from './Logo'
 import s from './Header.module.css'
 
 export const REPOSITORY_URL = 'https://github.com/colorfield/drupal-earth'
@@ -14,7 +15,7 @@ export function Header() {
   return (
     <header className={s.header}>
       <a className={s.brand} href="#geography">
-        <span className={s.mark} aria-hidden="true" />
+        <Logo className={s.mark} />
         <span>Drupal Earth</span>
       </a>
       <span className={s.meta}>Snapshot {snapshotLabel(meta.snapshot)}</span>

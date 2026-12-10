@@ -25,25 +25,12 @@
   white-space: nowrap;
 }
 
-/* Two corner brackets around a glowing dot. */
 .mark {
-  position: relative;
-  width: 14px;
-  height: 14px;
-  background:
-    linear-gradient(var(--accent), var(--accent)) 0 0 / 6px 1.5px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) 0 0 / 1.5px 6px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) 100% 100% / 6px 1.5px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) 100% 100% / 1.5px 6px no-repeat;
-}
-
-.mark::after {
-  content: '';
-  position: absolute;
-  inset: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
+  flex: none;
+  width: 25px;
+  height: 26px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 6px rgba(79, 180, 255, 0.55));
 }
 
 .meta {
