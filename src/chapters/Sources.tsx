@@ -29,8 +29,8 @@ export function Sources() {
               ; this site aggregates it or shows it in another way.
             </p>
             <p>
-              The site was redesigned in 2026. It still shows the snapshot of {formatDate(meta.snapshot)};
-              refreshing the data is the next step.
+              The site first went online with data from 2020 and was redesigned in 2026. It shows the snapshot
+              of {formatDate(meta.snapshot)}.
             </p>
           </div>
         </Panel>
@@ -40,30 +40,30 @@ export function Sources() {
         <dl className={s.sources}>
           <dt>Contributors</dt>
           <dd>
-            The list of core contributors came from drupalcores.com, which is no longer online. Their profiles
+            Everyone credited in the commit messages of{' '}
+            <a href="https://git.drupalcode.org/project/drupal">Drupal core</a>. Their public profiles
             (country, languages, contribution types, industry, events, account creation) come from the{' '}
             <a href={DRUPAL_API}>Drupal.org API</a>.
           </dd>
           <dt>Countries</dt>
           <dd>
-            Names, populations, continents and coordinates came from restcountries.eu, which is no longer
-            online.
+            Names, continents and coordinates come from{' '}
+            <a href="https://github.com/mledoze/countries">mledoze/countries</a>, populations from the{' '}
+            <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a>.
           </dd>
           <dt>Core usage</dt>
           <dd>
             The <a href="https://www.drupal.org/project/usage/drupal">usage statistics for Drupal core</a>,
-            averaged per year.
+            averaged per year. They no longer cover Drupal 5, 6 and 7: for these versions the figures stop in
+            early 2020, then resume with the week of the snapshot.
           </dd>
           <dt>Contributed projects</dt>
           <dd>
-            The <a href={DRUPAL_API}>Drupal.org API</a>: the most downloaded modules, themes and
-            distributions, then ordered by their total usage across versions.
+            The <a href={DRUPAL_API}>Drupal.org API</a>: every published module, theme and distribution,
+            ordered by the number of sites that report using it.
           </dd>
           <dt>Distance</dt>
-          <dd>
-            <a href="https://en.wikipedia.org/wiki/Extreme_points_of_Earth">Extreme points of Earth</a>, on
-            Wikipedia.
-          </dd>
+          <dd>Computed between the centers of the countries that contributors give on their profile.</dd>
         </dl>
       </Panel>
 

@@ -22,23 +22,24 @@ Types are only checked by `pnpm build`; run `npx tsc --noEmit` to check them alo
 
 ## Data pipeline
 
-`data/fetch/*.py` → `data/output/raw/` → `data/aggregate/*.py` → `data/output/aggregate/` → **manual copy** → `public/data/`, which the frontend fetches at runtime.
+A Python package in `data/`, run with uv. It fetches into `data/output/` (gitignored) and writes `public/data/`, which the frontend fetches at runtime.
 
-`data/README.md` lists the command for each dataset. What it doesn't say:
+```sh
+cd data
+uv run drupal-earth                        # fetch what is missing, aggregate, publish (about an hour from scratch)
+uv run pytest                              # or: uv run pytest -k distance
+uv run ruff check . && uv run ruff format .
+```
 
-- Paths are relative to the working directory: run each script from its own directory (`data/fetch` or `data/aggregate`).
-- Python dependencies are `requests` and `lxml`.
-- `data/output/` is gitignored, and the aggregate scripts don't create `data/output/aggregate/`; create it first.
-- `fetch/geocode_countries.py` reads the aggregated `core_users.json`, so it runs after `aggregate_core_users.py`.
-- Two upstream sources are gone (checked December 2026): `drupalcores.com`, which supplies the contributor list for `get_core_users.py`, and `restcountries.eu`, used by `geocode_countries.py`. Users and countries can't be refreshed without replacing them.
+`data/README.md` documents the sources. In `data/src/drupal_earth/`, `credits.py` reads core's git history, `sources.py` the APIs, `aggregate.py` holds the pure functions that produce the published files, and `publish.py` refuses files that shrank suspiciously.
 
-`public/data/meta.json` is not written by the pipeline. It holds the snapshot date and the greatest distance between two contributors; update it by hand when publishing new data.
+- **Core usage needs a browser.** The usage page refuses scripts: run `data/core_usage_table.js` in the page's console and save the result in `data/input/core_usage_table.json`.
+- **Unknown is not zero.** Drupal.org no longer publishes the usage of 5.x to 7.x, so those versions are left out of the rows of 2021 and later, except the last. A missing version becomes `null` in the app, and `LineChart` bridges it with a dashed line.
+- **`8.x+` in the project files** groups Drupal 8 and later. A project branch such as `6.3.x` is the project's own version and runs on Drupal 8 or later; only `7.x-3.x` style branches name a version of Drupal.
+- The API answers 503 when projects are sorted by download count, so every project is fetched and ranked by usage.
+- A new major of Drupal needs no change, in the pipeline or in the app.
 
-`data/archive/2019-12-29/` is an old snapshot, kept out of `public/` so it is not deployed.
-
-### Drupal major versions
-
-The app reads the versions from the files and orders them numerically (`compareVersions`), so a new major needs no frontend change. `aggregate_core_project.py` still takes the major version from the first character of the column name, so 10.x and 11.x would both be counted as `1.x`.
+`data/archive/` holds former snapshots, kept out of `public/` so they are not deployed.
 
 ## Frontend
 
@@ -55,6 +56,6 @@ One page, four chapters (`src/chapters/`), each inside a `<Chapter>` section wit
 - **Styling**: CSS modules, with the tokens in `src/styles/tokens.css`. Amber (`--select`) means selected or highlighted and is never a data series. WebGL cannot read CSS variables, so the scene's colors are repeated in `globe/scene/constants.ts`: change both.
 - **Analytics**: `plugins/plausible.ts` injects the Plausible snippet into production builds only.
 
-Tests: `renderWithData()` from `src/test-utils.tsx` renders inside a `DataProvider` fed with the real files of `public/data/`, so tests assert on the published figures and change when the data does. jsdom has no WebGL: the scene is checked in a browser, and the logic worth unit testing lives in `globe/math.ts` and `globe/stage.ts`.
+Tests: `renderWithData()` from `src/test-utils.tsx` renders inside a `DataProvider` fed with the frozen snapshot of `data/archive/2020-05-01/`, so tests assert on real figures that a refresh does not change. `src/data/published.test.ts` checks the files of `public/data/` themselves, with rules that hold for any snapshot. jsdom has no WebGL: the scene is checked in a browser, and the logic worth unit testing lives in `globe/math.ts` and `globe/stage.ts`.
 
 The design and its reasons are in `docs/superpowers/specs/2026-12-10-drupal-earth-redesign-design.md`.

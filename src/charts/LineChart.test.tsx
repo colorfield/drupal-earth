@@ -60,3 +60,25 @@ test('year labels next to the year pointed at give way to it', async () => {
   expect(labels()).toContain('1991')
   expect(labels()).not.toContain('1990')
 })
+describe('a series with unknown years', () => {
+  const gap = [{ key: '7.x', label: '7.x', values: [40, 30, null, null, 5] }]
+  const years = [2019, 2020, 2021, 2022, 2023]
+  const draw = () => render(<LineChart label="Gap" x={years} series={gap} />)
+
+  test('is not drawn as zero: a dashed bridge joins the known years', () => {
+    const { container } = draw()
+    const solid = container.querySelector('path[data-series="7.x"]')!
+    const bridges = container.querySelectorAll('line[data-bridge="7.x"]')
+    expect(points(solid)).toBeLessThan(5)
+    expect(bridges).toHaveLength(1)
+    // The bridge ends on the last known year, where the name of the series is.
+    expect(Number(bridges[0].getAttribute('x2'))).toBeGreaterThan(Number(bridges[0].getAttribute('x1')))
+  })
+  test('says that the value is unknown', async () => {
+    const { container } = draw()
+    await userEvent.hover(container.querySelector('rect[data-year="2021"]')!)
+    expect(screen.getByRole('tooltip')).toHaveTextContent('7.xunknown')
+    const table = container.querySelector('.sr-only table') as HTMLElement
+    expect(within(table).getAllByRole('row')[3]).toHaveTextContent('2021unknown')
+  })
+})

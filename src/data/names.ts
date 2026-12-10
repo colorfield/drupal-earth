@@ -1,4 +1,6 @@
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+/** "mexico_city" -> "Mexico City". */
+const titleCase = (key: string) => key.split(/[_-]/).map(capitalize).join(' ')
 
 /** Short display names for countries whose official name is unwieldy. */
 const COUNTRY_NAMES: Record<string, string> = {
@@ -24,10 +26,11 @@ const CONTRIBUTION_LABELS: Record<string, string> = {
   irc: 'IRC',
   drupalorg: 'Drupal.org',
   drupalcon: 'DrupalCon',
+  'discover-drupal-mentor': 'Discover Drupal mentor',
 }
 
 export function contributionLabel(key: string): string {
-  return CONTRIBUTION_LABELS[key] ?? capitalize(key)
+  return CONTRIBUTION_LABELS[key] ?? capitalize(key.replace(/[_-]/g, ' '))
 }
 
 const EVENT_CITIES: Record<string, string> = {
@@ -43,7 +46,7 @@ const EVENT_CITIES: Record<string, string> = {
 /** "portland_2013" -> "Portland 2013". */
 export function eventName(key: string): string {
   const match = /^(.*)_(\d{4})$/.exec(key)
-  if (!match) return capitalize(key)
+  if (!match) return titleCase(key)
   const [, city, year] = match
-  return `${EVENT_CITIES[city] ?? capitalize(city)} ${year}`
+  return `${EVENT_CITIES[city] ?? titleCase(city)} ${year}`
 }

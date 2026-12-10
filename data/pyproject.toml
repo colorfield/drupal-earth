@@ -1,0 +1,28 @@
+[project]
+name = "drupal-earth-data"
+version = "2.0.0"
+description = "Fetches and aggregates the Drupal.org data published by Drupal Earth"
+requires-python = ">=3.13"
+dependencies = ["httpx>=0.28"]
+
+[project.scripts]
+drupal-earth = "drupal_earth.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.14"]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "drupal_earth"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]

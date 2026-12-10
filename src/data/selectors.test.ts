@@ -75,3 +75,25 @@ test('a country code without country data is skipped', () => {
   expect(d.totals.mapped).toBe(5196)
   expect(d.countries.some((c) => c.code === 'ZZ')).toBe(false)
 })
+test('a version missing from a year is unknown, not zero', () => {
+  const raw = realRawFiles()
+  const { coreUsage } = buildDataset({
+    ...raw,
+    coreProject: [
+      { year: '2020', '7.x': 7, '8.x': 8 },
+      { year: '2021', '8.x': 9 },
+    ],
+  })
+  expect(coreUsage.values).toEqual({ '7.x': [7, null], '8.x': [8, 9] })
+})
+test('projects can group Drupal 8 and later', () => {
+  const raw = realRawFiles()
+  const { projects, projectVersions } = buildDataset({
+    ...raw,
+    module: [{ title: 'Webform', '7.x': 60, '8.x+': 193, total: 253 }],
+    theme: [],
+    distribution: [],
+  })
+  expect(projects.module[0].byVersion).toEqual({ '7.x': 60, '8.x+': 193 })
+  expect(projectVersions).toEqual(['7.x', '8.x+'])
+})

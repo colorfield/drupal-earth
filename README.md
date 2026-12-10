@@ -21,6 +21,11 @@ pnpm preview      # serve the production build locally
 
 ## Data
 
-The Python pipeline that fetches and aggregates the data is documented in [data/README.md](./data/README.md). Its output is copied by hand to `public/data/`. `public/data/meta.json` is maintained by hand: it holds the date of the snapshot and the greatest distance between two contributors.
+The Python pipeline in `data/` fetches the data, aggregates it and writes `public/data/`. It needs [uv](https://docs.astral.sh/uv/):
 
-The published snapshot dates from May 2020. Two of its sources (drupalcores.com and restcountries.eu) are no longer online, so refreshing the data means replacing them first.
+```sh
+cd data
+uv run drupal-earth
+```
+
+The sources, and the one step that has to be done in a browser, are documented in [data/README.md](./data/README.md).

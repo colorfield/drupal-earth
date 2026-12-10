@@ -8,9 +8,15 @@ import { showsLabel, spreadLabels } from './labels'
 import s from './charts.module.css'
 
 const MARGIN = { top: 14, right: 52, bottom: 30, left: 44 }
+type Point = [number, number]
 const compact = (v: number) => (v >= 1000 ? `${v / 1000}k` : String(v))
 
-/** One glowing line per series over a shared scale, with the series name at the end of its line. */
+const readable = (v: number | null) => (v === null ? 'unknown' : formatNumber(v))
+
+/**
+ * One glowing line per series over a shared scale, with the series name at the end of its line.
+ * Years whose value is unknown (null) are bridged by a dashed line.
+ */
 export function LineChart({
   label,
   x,
@@ -19,7 +25,7 @@ export function LineChart({
 }: {
   label: string
   x: number[]
-  series: { key: string; label: string; values: number[] }[]
+  series: { key: string; label: string; values: (number | null)[] }[]
   height?: number
 }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -32,7 +38,7 @@ export function LineChart({
   const xScale = scalePoint<number>()
     .domain(x)
     .range([MARGIN.left, width - MARGIN.right])
-  const top = Math.max(1, ...series.flatMap((d) => d.values))
+  const top = Math.max(1, ...series.flatMap((d) => d.values.map((v) => v ?? 0)))
   const yScale = scaleLinear()
     .domain([0, top])
     .nice(4)
@@ -43,9 +49,19 @@ export function LineChart({
 
   const lines = series.map((d, i) => {
     // A version starts where it first appears, so a line begins one point before its first value.
-    const first = Math.max(0, d.values.findIndex((v) => v > 0) - 1)
-    const points = x.map((year, j) => [xScale(year)!, yScale(d.values[j])] as [number, number]).slice(first)
-    return { ...d, color: colors[i], points, end: points[points.length - 1] }
+    const first = Math.max(0, d.values.findIndex((v) => v !== null && v > 0) - 1)
+    const points = x
+      .map((year, j): Point | null => {
+        const value = d.values[j] ?? null
+        return value === null ? null : [xScale(year)!, yScale(value)]
+      })
+      .slice(first)
+    const known = points.flatMap((point, j) => (point ? [{ point, j }] : []))
+    const bridges = known
+      .slice(1)
+      .flatMap((to, k) => (to.j - known[k].j > 1 ? [[known[k].point, to.point]] : []))
+    const end = known.at(-1)?.point ?? [xScale(x[x.length - 1])!, yScale(0)]
+    return { ...d, color: colors[i], points, bridges, end }
   })
   // Lines that end close together would stack their names: move the names apart.
   const labelY = spreadLabels(
@@ -54,8 +70,17 @@ export function LineChart({
     MARGIN.top,
     height - MARGIN.bottom + 4,
   )
-  const path = line().curve(curveMonotoneX)
-  const fill = area().curve(curveMonotoneX).y0(yScale(0))
+  const path = line<Point | null>()
+    .defined((point) => point !== null)
+    .x((point) => point![0])
+    .y((point) => point![1])
+    .curve(curveMonotoneX)
+  const fill = area<Point | null>()
+    .defined((point) => point !== null)
+    .x((point) => point![0])
+    .y0(yScale(0))
+    .y1((point) => point![1])
+    .curve(curveMonotoneX)
 
   const activeIndex = activeX === null ? null : x.indexOf(activeX)
   const tipLeft = activeX === null ? 0 : xScale(activeX)!
@@ -125,6 +150,18 @@ export function LineChart({
               pathLength={1}
               filter={`url(#${uid}-glow)`}
             />
+            {d.bridges.map(([from, to]) => (
+              <line
+                key={from[0]}
+                className={s.bridge}
+                data-bridge={d.key}
+                data-active={activeSeries === d.key || undefined}
+                x1={from[0]}
+                y1={from[1]}
+                x2={to[0]}
+                y2={to[1]}
+              />
+            ))}
             <text
               className={s.seriesLabel}
               data-active={activeSeries === d.key || undefined}
@@ -172,7 +209,7 @@ export function LineChart({
             <span key={d.key} style={{ '--c': d.color } as CSSProperties}>
               <i />
               <b>{d.label}</b>
-              {formatNumber(d.values[x.indexOf(activeX)])}
+              {readable(d.values[x.indexOf(activeX)])}
             </span>
           ))}
         </div>
@@ -195,7 +232,7 @@ export function LineChart({
               <tr key={year}>
                 <th>{year}</th>
                 {series.map((d) => (
-                  <td key={d.key}>{formatNumber(d.values[j])}</td>
+                  <td key={d.key}>{readable(d.values[j])}</td>
                 ))}
               </tr>
             ))}

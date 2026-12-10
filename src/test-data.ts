@@ -2,10 +2,12 @@ import { readFileSync } from 'node:fs'
 import { buildDataset } from './data/selectors'
 import type { Dataset, RawFiles } from './data/types'
 
-const read = (name: string) => JSON.parse(readFileSync(`public/data/${name}.json`, 'utf8'))
+/** The snapshot of May 2020: real data that no longer changes, so tests can assert on its figures. */
+const FROZEN = 'data/archive/2020-05-01'
+export const PUBLISHED = 'public/data'
 
-/** The real published files, for tests. */
-export function realRawFiles(): RawFiles {
+export function realRawFiles(directory = FROZEN): RawFiles {
+  const read = (name: string) => JSON.parse(readFileSync(`${directory}/${name}.json`, 'utf8'))
   return {
     users: read('core_users'),
     countries: read('countries'),
@@ -17,6 +19,6 @@ export function realRawFiles(): RawFiles {
   }
 }
 
-export function realDataset(): Dataset {
-  return buildDataset(realRawFiles())
+export function realDataset(directory = FROZEN): Dataset {
+  return buildDataset(realRawFiles(directory))
 }

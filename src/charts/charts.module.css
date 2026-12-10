@@ -62,6 +62,24 @@
   stroke-width: 2.4;
 }
 
+/* Joins two known years across years without a figure. */
+.bridge {
+  stroke: var(--c);
+  stroke-width: 1.4;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.8s 1.2s;
+}
+
+.chart[data-visible] .bridge {
+  opacity: 0.75;
+}
+
+.bridge[data-active] {
+  stroke: var(--select);
+}
+
 .area {
   opacity: 0;
   transition: opacity 1.2s 0.6s;

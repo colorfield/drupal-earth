@@ -21,7 +21,8 @@ export interface YearCount {
 export interface VersionSeries {
   versions: string[]
   years: number[]
-  values: Record<string, number[]>
+  /** One value per year; null when the figure for that year is unknown. */
+  values: Record<string, (number | null)[]>
 }
 export interface ProjectRow {
   title: string
@@ -83,7 +84,7 @@ export interface RawCountry {
 export type RawCountries = Record<string, RawCountry>
 /** One year of core usage: `year` plus one key per major version ("8.x"). */
 export type RawCoreRow = Record<string, string | number>
-/** One project: `title`, `total` plus one key per major version, values as strings. */
+/** One project: `title`, `total` plus one key per version of Drupal ("7.x", "8.x+" for 8.x and later). */
 export type RawProject = Record<string, string | number>
 export interface RawFiles {
   users: RawUsers

@@ -18,7 +18,8 @@ export const MIN_FOR_RATIO = 10
 const INDUSTRIES_SHOWN = 20
 
 const major = (version: string) => parseInt(version, 10)
-const isVersion = (key: string) => /^\d+\.x$/.test(key)
+/** "7.x", or "8.x+" for 8.x and later. */
+const isVersion = (key: string) => /^\d+\.x\+?$/.test(key)
 
 /** Orders "9.x" before "10.x". */
 export function compareVersions(a: string, b: string): number {
@@ -100,8 +101,8 @@ function mergeIndustries(counts: Record<string, number>): RankedItem[] {
 function coreUsage(rows: RawCoreRow[]): VersionSeries {
   const sorted = [...rows].sort((a, b) => Number(a.year) - Number(b.year))
   const versions = [...new Set(sorted.flatMap((row) => Object.keys(row).filter(isVersion)))].sort(compareVersions)
-  const values: Record<string, number[]> = {}
-  for (const v of versions) values[v] = sorted.map((row) => Number(row[v] ?? 0))
+  const values: VersionSeries['values'] = {}
+  for (const v of versions) values[v] = sorted.map((row) => (v in row ? Number(row[v]) : null))
   return { versions, years: sorted.map((row) => Number(row.year)), values }
 }
 

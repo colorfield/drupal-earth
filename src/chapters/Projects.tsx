@@ -24,6 +24,7 @@ export function Projects() {
     label: version,
     values: coreUsage.values[version] ?? [],
   }))
+  const hasUnknown = series.some((entry) => entry.values.includes(null))
   // A version keeps its color in every tab and in the legend.
   const colors = useMemo(() => {
     const ramp = versionRamp(projectVersions.length)
@@ -39,7 +40,10 @@ export function Projects() {
         brackets
         eyebrow="Sites reporting to Drupal.org"
         title="Core usage by major version"
-        caption={`Average weekly installations per year, ${coreUsage.years[0]}–${coreUsage.years.at(-1)}.`}
+        caption={
+          `Average weekly installations per year, ${coreUsage.years[0]}–${coreUsage.years.at(-1)}.` +
+          (hasUnknown ? ' Dashed: Drupal.org no longer publishes the figures of those years.' : '')
+        }
       >
         <LineChart label="Core usage by major version" x={coreUsage.years} series={series} height={340} />
       </Panel>
@@ -47,7 +51,7 @@ export function Projects() {
       <Panel
         eyebrow="Most installed"
         title="Contributed projects"
-        caption="Sites reporting each project, split by the Drupal version they run."
+        caption="Sites reporting each project, split by the Drupal version they run. Since Drupal 8 one release can run on several major versions, so they are counted together."
       >
         <div className={s.controls}>
           <Tabs

@@ -69,11 +69,11 @@ export function Geography() {
         <div className={s.slot} data-globe-slot />
 
         <div className={s.fact}>
-          <p className="eyebrow">Greatest distance between two contributors</p>
+          <p className="eyebrow">Greatest distance between two countries of contributors</p>
           <p className={s.km}>{formatNumber(meta.distance.km)} km</p>
           <p className={s.between}>
-            {from?.name ?? meta.distance.from} ↔ {to?.name ?? meta.distance.to}. Half the Earth's
-            circumference is 20,037 km.
+            {from?.name ?? meta.distance.from} ↔ {to?.name ?? meta.distance.to}, from center to center. Half
+            the Earth's circumference is 20,037 km.
           </p>
           {from && to && (
             <button type="button" className={s.arc} aria-pressed={arc} onClick={toggleArc}>
@@ -114,7 +114,7 @@ export function Geography() {
       </div>
 
       <div className={s.below}>
-        <Panel eyebrow="Five continents" title="Contributors by continent">
+        <Panel eyebrow="From most to fewest" title="Contributors by continent">
           <RankedList
             label="Contributors by continent"
             items={regions}
