@@ -1,0 +1,191 @@
+/* The hero lets the pointer through to the globe behind it; only its blocks take it. */
+.hero {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr) 300px;
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    '. slot rank'
+    'copy slot rank'
+    'fact slot rank'
+    '. slot rank';
+  column-gap: 24px;
+  height: calc(100vh - var(--header-h));
+  min-height: 540px;
+  padding: 24px var(--gutter);
+  pointer-events: none;
+}
+
+.hero > * {
+  pointer-events: auto;
+}
+
+.copy {
+  grid-area: copy;
+}
+
+.headline {
+  margin: 14px 0;
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.headline b {
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 22px rgba(79, 180, 255, 0.55);
+}
+
+.lede {
+  max-width: 300px;
+  color: var(--muted);
+}
+
+.slot {
+  grid-area: slot;
+  position: relative;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.fact {
+  grid-area: fact;
+  margin-top: 28px;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  backdrop-filter: blur(6px);
+}
+
+.km {
+  margin: 6px 0 2px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--select);
+}
+
+.between {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.arc {
+  margin-top: 14px;
+  padding: 9px 14px;
+  background: transparent;
+  border: 1px solid var(--select);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--select);
+  cursor: pointer;
+}
+
+.arc[aria-pressed='true'] {
+  background: var(--select);
+  color: var(--bg);
+}
+
+.rank {
+  grid-area: rank;
+  align-self: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  min-height: 0;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  backdrop-filter: blur(6px);
+}
+
+.rank::before,
+.rank::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--accent);
+}
+
+.rank::before {
+  left: -1px;
+  top: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.rank::after {
+  right: -1px;
+  bottom: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.rankHead {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rankHead h2 {
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* The full list of countries scrolls inside the panel instead of stretching the hero. */
+.rankBody {
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.below {
+  max-width: 388px;
+  padding: 8px var(--gutter) 72px;
+}
+
+@media (max-width: 899px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: auto;
+    min-height: 0;
+    padding: 32px var(--gutter) 24px;
+  }
+  .slot {
+    height: 60vh;
+    min-height: 320px;
+    margin: 0 calc(var(--gutter) * -1);
+  }
+  .fact {
+    margin-top: 0;
+  }
+  .rank {
+    align-self: stretch;
+    max-height: none;
+  }
+  .rankBody {
+    overflow: visible;
+  }
+  .below {
+    max-width: none;
+    padding-bottom: 48px;
+  }
+}

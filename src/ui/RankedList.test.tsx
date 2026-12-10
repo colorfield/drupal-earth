@@ -76,3 +76,8 @@ test('draws one bar part per segment', () => {
   )
   expect(rows()[0].querySelectorAll('[data-segment]')).toHaveLength(2)
 })
+test('a bar never exceeds the full width', () => {
+  render(<RankedList label="Things" items={items} max={60} />)
+  expect(rows()[0].querySelector('[data-bar]')).toHaveStyle({ width: '100%' })
+  expect(rows()[7].querySelector('[data-bar]')).toHaveStyle({ width: `${(50 / 60) * 100}%` })
+})

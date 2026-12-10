@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Geography } from './chapters/Geography'
 import { DataProvider } from './data/DataProvider'
 import type { Dataset } from './data/types'
 import { Chapter } from './layout/Chapter'
@@ -23,7 +24,9 @@ function Page() {
     <>
       <Header />
       <main className={s.main}>
-        <Chapter id="geography" number={1} title="Geography" heading={false} />
+        <Chapter id="geography" number={1} title="Geography" heading={false}>
+          <Geography />
+        </Chapter>
         <Chapter id="community" number={2} title="Community" />
         <Chapter id="projects" number={3} title="Projects" />
         <Chapter id="sources" number={4} title="Sources" />

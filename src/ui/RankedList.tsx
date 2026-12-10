@@ -49,6 +49,7 @@ export function RankedList({
   const [query, setQuery] = useState('')
 
   const scale = max ?? Math.max(1, ...items.map((item) => item.value))
+  const share = (value: number) => `${Math.min(100, (value / scale) * 100)}%`
   const ranked = items.map((item, index) => ({ item, rank: index + 1 }))
   const needle = query.trim().toLowerCase()
   const visible = expanded
@@ -81,11 +82,11 @@ export function RankedList({
                     <i
                       key={part.key}
                       data-segment={part.key}
-                      style={{ width: `${(part.value / scale) * 100}%`, '--part': part.color } as CSSProperties}
+                      style={{ width: share(part.value), '--part': part.color } as CSSProperties}
                     />
                   ))
                 ) : (
-                  <i data-bar style={{ width: `${(item.value / scale) * 100}%` }} />
+                  <i data-bar style={{ width: share(item.value) }} />
                 )}
               </span>
             </>
