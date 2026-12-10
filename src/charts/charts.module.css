@@ -1,0 +1,164 @@
+.chart {
+  position: relative;
+  min-width: 0;
+}
+
+.chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.chart text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.tick line {
+  stroke: rgba(220, 235, 250, 0.1);
+}
+
+.tick line[data-base] {
+  stroke: rgba(220, 235, 250, 0.3);
+}
+
+.chart .tickLabel[data-active] {
+  fill: var(--select);
+}
+
+.cursor {
+  stroke: var(--rule);
+}
+
+.hit,
+.lineHit {
+  fill: transparent;
+}
+
+.lineHit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+}
+
+/* Lines draw themselves the first time the chart is seen. */
+.line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s ease-out;
+}
+
+.chart[data-visible] .line {
+  stroke-dashoffset: 0;
+}
+
+.line[data-active] {
+  stroke: var(--select);
+  stroke-width: 2.4;
+}
+
+.area {
+  opacity: 0;
+  transition: opacity 1.2s 0.6s;
+}
+
+.chart[data-visible] .area {
+  opacity: 1;
+}
+
+.chart .seriesLabel {
+  fill: var(--c);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.chart .seriesLabel[data-active] {
+  fill: var(--select);
+}
+
+.tooltip {
+  position: absolute;
+  top: 8px;
+  z-index: 2;
+  display: grid;
+  gap: 3px;
+  min-width: 132px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  background: rgba(6, 14, 26, 0.94);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  pointer-events: none;
+  transform: translateX(14px);
+}
+
+.tooltip[data-side='left'] {
+  transform: translateX(calc(-100% - 14px));
+}
+
+.tooltip strong {
+  color: var(--select);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.tooltip span {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.tooltip i {
+  width: 8px;
+  height: 2px;
+  background: var(--c);
+}
+
+.tooltip b {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.readout {
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--select);
+  text-align: right;
+}
+
+/* Bars rise from the baseline the first time the chart is seen. */
+.bar {
+  fill: var(--accent);
+  outline: none;
+  cursor: default;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(0);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.chart[data-visible] .bar {
+  transform: none;
+}
+
+.bar[data-active] {
+  fill: var(--select);
+  filter: drop-shadow(0 0 5px rgba(255, 180, 84, 0.55));
+}
+
+.bar .hit {
+  fill: transparent;
+}
+
+.bar:focus-visible .hit {
+  stroke: var(--accent);
+  stroke-width: 1;
+}

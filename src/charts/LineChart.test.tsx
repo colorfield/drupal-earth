@@ -1,0 +1,46 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { LineChart } from './LineChart'
+
+const x = [2018, 2019, 2020]
+const series = [
+  { key: '8.x', label: '8.x', values: [10, 20, 30] },
+  { key: '9.x', label: '9.x', values: [0, 0, 5] },
+]
+const setup = () => render(<LineChart label="Core usage" x={x} series={series} />)
+const points = (path: Element) => path.getAttribute('d')!.match(/[MLC]/g)!.length
+
+test('draws one named line per series', () => {
+  const { container } = setup()
+  const svg = screen.getByRole('img', { name: 'Core usage' })
+  expect(svg.tagName.toLowerCase()).toBe('svg')
+  expect(container.querySelectorAll('path[data-series]')).toHaveLength(2)
+  expect(within(svg).getByText('8.x')).toBeInTheDocument()
+  expect(within(svg).getByText('9.x')).toBeInTheDocument()
+})
+test('a line starts one point before its first non-zero value', () => {
+  const { container } = setup()
+  expect(points(container.querySelector('path[data-series="8.x"]')!)).toBe(3)
+  expect(points(container.querySelector('path[data-series="9.x"]')!)).toBe(2)
+})
+test('offers the values as a table to screen readers', () => {
+  const { container } = setup()
+  const table = container.querySelector('table.sr-only') as HTMLElement
+  const rows = within(table).getAllByRole('row')
+  expect(rows).toHaveLength(4)
+  expect(rows[3]).toHaveTextContent('2020305')
+})
+test('highlights the line pointed at', async () => {
+  const { container } = setup()
+  await userEvent.hover(container.querySelector('path[data-hit="9.x"]')!)
+  expect(container.querySelector('path[data-series="9.x"]')).toHaveAttribute('data-active', 'true')
+  expect(container.querySelector('path[data-series="8.x"]')).not.toHaveAttribute('data-active')
+})
+test('shows the values of the year pointed at', async () => {
+  const { container } = setup()
+  await userEvent.hover(container.querySelector('rect[data-year="2020"]')!)
+  const tip = screen.getByRole('tooltip')
+  expect(tip).toHaveTextContent('2020')
+  expect(tip).toHaveTextContent('8.x30')
+  expect(tip).toHaveTextContent('9.x5')
+})
