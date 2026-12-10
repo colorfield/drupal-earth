@@ -19,12 +19,3 @@ export function versionRamp(n: number): string[] {
     return mix(STOPS[stop], STOPS[stop + 1], t - stop)
   })
 }
-
-/**
- * Which axis labels to draw when there is room for one label in every `every` positions: the
- * regular ones, except those too close to the highlighted position, which is always labelled.
- */
-export function showsLabel(index: number, every: number, active: number | null): boolean {
-  if (index === active) return true
-  return index % every === 0 && (active === null || Math.abs(index - active) >= every)
-}

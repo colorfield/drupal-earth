@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { formatNumber } from '../data/format'
 import type { YearCount } from '../data/types'
 import { useInView, useWidth } from '../ui/hooks'
-import { showsLabel } from './colors'
+import { showsLabel } from './labels'
 import s from './charts.module.css'
 
 const MARGIN = { top: 14, right: 12, bottom: 30, left: 44 }

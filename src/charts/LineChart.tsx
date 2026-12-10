@@ -3,7 +3,8 @@ import { area, curveMonotoneX, line } from 'd3-shape'
 import { useId, useRef, useState, type CSSProperties } from 'react'
 import { formatNumber } from '../data/format'
 import { useInView, useWidth } from '../ui/hooks'
-import { showsLabel, versionRamp } from './colors'
+import { versionRamp } from './colors'
+import { showsLabel, spreadLabels } from './labels'
 import s from './charts.module.css'
 
 const MARGIN = { top: 14, right: 52, bottom: 30, left: 44 }
@@ -46,6 +47,13 @@ export function LineChart({
     const points = x.map((year, j) => [xScale(year)!, yScale(d.values[j])] as [number, number]).slice(first)
     return { ...d, color: colors[i], points, end: points[points.length - 1] }
   })
+  // Lines that end close together would stack their names: move the names apart.
+  const labelY = spreadLabels(
+    lines.map((d) => d.end[1] + 4),
+    13,
+    MARGIN.top,
+    height - MARGIN.bottom + 4,
+  )
   const path = line().curve(curveMonotoneX)
   const fill = area()
     .curve(curveMonotoneX)
@@ -95,7 +103,7 @@ export function LineChart({
         {lines.map((d, i) => (
           <path key={d.key} className={s.area} d={fill(d.points) ?? ''} fill={`url(#${uid}-area-${i})`} />
         ))}
-        {lines.map((d) => (
+        {lines.map((d, i) => (
           <g key={d.key} style={{ '--c': d.color } as CSSProperties}>
             <path
               className={s.line}
@@ -105,7 +113,7 @@ export function LineChart({
               pathLength={1}
               filter={`url(#${uid}-glow)`}
             />
-            <text className={s.seriesLabel} data-active={activeSeries === d.key || undefined} x={d.end[0] + 10} y={d.end[1] + 4}>
+            <text className={s.seriesLabel} data-active={activeSeries === d.key || undefined} x={d.end[0] + 10} y={labelY[i]}>
               {d.label}
             </text>
           </g>

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Community } from './chapters/Community'
 import { Geography } from './chapters/Geography'
+import { Projects } from './chapters/Projects'
 import { DataProvider } from './data/DataProvider'
 import type { Dataset } from './data/types'
 import { GlobeStage } from './globe/GlobeStage'
@@ -32,7 +33,9 @@ function Page() {
         <Chapter id="community" number={2} title="Community">
           <Community />
         </Chapter>
-        <Chapter id="projects" number={3} title="Projects" />
+        <Chapter id="projects" number={3} title="Projects">
+          <Projects />
+        </Chapter>
         <Chapter id="sources" number={4} title="Sources" />
       </main>
       <Footer />
