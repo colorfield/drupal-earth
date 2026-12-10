@@ -1,5 +1,15 @@
+/* The content sits above the globe. The first chapter lets the pointer through to it. */
 .main {
   position: relative;
   z-index: 1;
   padding-top: var(--header-h);
+  pointer-events: none;
+}
+
+.main > * {
+  pointer-events: auto;
+}
+
+.main > :first-child {
+  pointer-events: none;
 }

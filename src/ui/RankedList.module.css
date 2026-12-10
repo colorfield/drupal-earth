@@ -12,10 +12,11 @@
   column-gap: 6px;
   align-items: baseline;
   width: 100%;
-  padding: 9px 0 8px;
+  padding: 8px 0 7px;
   background: none;
   border: 0;
   font-size: 14px;
+  line-height: 1.35;
   text-align: left;
   transition: color 0.15s;
 }

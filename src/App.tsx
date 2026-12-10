@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Geography } from './chapters/Geography'
 import { DataProvider } from './data/DataProvider'
 import type { Dataset } from './data/types'
+import { GlobeStage } from './globe/GlobeStage'
 import { Chapter } from './layout/Chapter'
 import { Footer } from './layout/Footer'
 import { Header } from './layout/Header'
@@ -32,6 +33,7 @@ function Page() {
         <Chapter id="sources" number={4} title="Sources" />
       </main>
       <Footer />
+      <GlobeStage />
     </>
   )
 }

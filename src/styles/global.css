@@ -52,6 +52,11 @@ section[id] {
   outline-offset: 2px;
 }
 
+/* While the globe is behind the content, panels are more opaque so charts stay legible. */
+[data-ambient] {
+  --panel: var(--panel-solid);
+}
+
 /* Small capitals label in the data font: eyebrows, list headings, captions of figures. */
 .eyebrow {
   font-family: var(--font-mono);

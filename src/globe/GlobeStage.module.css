@@ -1,0 +1,36 @@
+/* Fixed layout: the globe stays in the viewport, behind the content. */
+.stage {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: appear 1.4s ease-out both;
+}
+
+/* The canvas. --progress goes from 0 (hero) to 1 (aside and dimmed). */
+.frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: auto;
+  transform: translateX(calc(var(--progress, 0) * 38vw)) scale(calc(1 + 0.25 * var(--progress, 0)));
+  opacity: calc(1 - 0.7 * var(--progress, 0));
+  will-change: transform, opacity;
+}
+
+/* Inline layout: the globe fills its slot in the Geography chapter. */
+.inline {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  animation: appear 1.4s ease-out both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
