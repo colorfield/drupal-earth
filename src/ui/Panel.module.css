@@ -1,0 +1,48 @@
+.panel {
+  position: relative;
+  min-width: 0;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.4s;
+}
+
+.panel[data-brackets]::before,
+.panel[data-brackets]::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--accent);
+}
+
+.panel[data-brackets]::before {
+  left: -1px;
+  top: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.panel[data-brackets]::after {
+  right: -1px;
+  bottom: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.title {
+  margin: 8px 0 4px;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.title:first-child {
+  margin-top: 0;
+}
+
+.caption {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}

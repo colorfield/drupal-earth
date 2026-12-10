@@ -1,0 +1,31 @@
+.tabs {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+}
+
+.tabs button {
+  padding: 8px 16px;
+  background: none;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tabs button:first-child {
+  border-left: 0;
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tabs button[aria-selected='true'] {
+  background: rgba(79, 180, 255, 0.14);
+  color: var(--ink);
+  box-shadow: inset 0 -1.5px 0 var(--accent);
+}
