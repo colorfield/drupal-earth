@@ -135,6 +135,17 @@
   border-bottom: 1px solid var(--rule);
 }
 
+/* The order switch takes the full width of the panel. */
+.rankHead [role='tablist'] {
+  display: flex;
+}
+
+.rankHead [role='tab'] {
+  flex: 1;
+  padding: 8px 6px;
+  letter-spacing: 0.08em;
+}
+
 .rankHead h2 {
   font-weight: 400;
   line-height: 1.5;
@@ -159,6 +170,14 @@
   pointer-events: auto;
   max-width: 388px;
   padding: 8px var(--gutter) 72px;
+}
+
+/* Narrow desktops: slimmer side columns leave the globe more room. */
+@media (max-width: 1179px) {
+  .hero {
+    grid-template-columns: 264px minmax(0, 1fr) 248px;
+    column-gap: 16px;
+  }
 }
 
 @media (max-width: 899px) {

@@ -55,9 +55,7 @@ export function LineChart({
     height - MARGIN.bottom + 4,
   )
   const path = line().curve(curveMonotoneX)
-  const fill = area()
-    .curve(curveMonotoneX)
-    .y0(yScale(0))
+  const fill = area().curve(curveMonotoneX).y0(yScale(0))
 
   const activeIndex = activeX === null ? null : x.indexOf(activeX)
   const tipLeft = activeX === null ? 0 : xScale(activeX)!
@@ -82,7 +80,13 @@ export function LineChart({
 
         {yScale.ticks(4).map((tick) => (
           <g key={tick} className={s.tick}>
-            <line x1={MARGIN.left} x2={width - MARGIN.right} y1={yScale(tick)} y2={yScale(tick)} data-base={tick === 0 || undefined} />
+            <line
+              x1={MARGIN.left}
+              x2={width - MARGIN.right}
+              y1={yScale(tick)}
+              y2={yScale(tick)}
+              data-base={tick === 0 || undefined}
+            />
             <text x={MARGIN.left - 10} y={yScale(tick) + 4} textAnchor="end">
               {compact(tick)}
             </text>
@@ -91,7 +95,15 @@ export function LineChart({
         {x.map(
           (year, i) =>
             showsLabel(i, labelEvery, activeIndex) && (
-              <text key={year} data-tick className={s.tickLabel} x={xScale(year)} y={height - 8} textAnchor="middle" data-active={year === activeX || undefined}>
+              <text
+                key={year}
+                data-tick
+                className={s.tickLabel}
+                x={xScale(year)}
+                y={height - 8}
+                textAnchor="middle"
+                data-active={year === activeX || undefined}
+              >
                 {year}
               </text>
             ),
@@ -113,7 +125,12 @@ export function LineChart({
               pathLength={1}
               filter={`url(#${uid}-glow)`}
             />
-            <text className={s.seriesLabel} data-active={activeSeries === d.key || undefined} x={d.end[0] + 10} y={labelY[i]}>
+            <text
+              className={s.seriesLabel}
+              data-active={activeSeries === d.key || undefined}
+              x={d.end[0] + 10}
+              y={labelY[i]}
+            >
               {d.label}
             </text>
           </g>
@@ -144,7 +161,12 @@ export function LineChart({
       </svg>
 
       {activeX !== null && (
-        <div className={s.tooltip} role="tooltip" data-side={tipLeft > width / 2 ? 'left' : 'right'} style={{ left: tipLeft }}>
+        <div
+          className={s.tooltip}
+          role="tooltip"
+          data-side={tipLeft > width / 2 ? 'left' : 'right'}
+          style={{ left: tipLeft }}
+        >
           <strong>{activeX}</strong>
           {lines.map((d) => (
             <span key={d.key} style={{ '--c': d.color } as CSSProperties}>
@@ -156,27 +178,30 @@ export function LineChart({
         </div>
       )}
 
-      <table className="sr-only">
-        <caption>{label}</caption>
-        <thead>
-          <tr>
-            <th>Year</th>
-            {series.map((d) => (
-              <th key={d.key}>{d.label}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {x.map((year, j) => (
-            <tr key={year}>
-              <th>{year}</th>
+      {/* The wrapper is what hides it: a table does not shrink below its content. */}
+      <div className="sr-only">
+        <table>
+          <caption>{label}</caption>
+          <thead>
+            <tr>
+              <th>Year</th>
               {series.map((d) => (
-                <td key={d.key}>{formatNumber(d.values[j])}</td>
+                <th key={d.key}>{d.label}</th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {x.map((year, j) => (
+              <tr key={year}>
+                <th>{year}</th>
+                {series.map((d) => (
+                  <td key={d.key}>{formatNumber(d.values[j])}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }

@@ -2,23 +2,23 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Drupal Earth visualizes Drupal.org data (core contributors, project usage). It has two halves that only meet through static JSON files: a Python pipeline (`data/`) and a Create React App frontend (`src/`). There is no backend.
+Drupal Earth visualizes Drupal.org data (core contributors, project usage) as one scrolling page with a 3D globe. It has two halves that only meet through static JSON files: a Python pipeline (`data/`) and a Vite + React + TypeScript frontend (`src/`). There is no backend.
 
 ## Commands
 
-Yarn v1 project (`yarn.lock`). `react-scripts` 3.3 uses webpack 4, so on Node 17+ `start` and `build` crash with `ERR_OSSL_EVP_UNSUPPORTED` unless the legacy OpenSSL provider is enabled:
+Node 24 (`.nvmrc`) and pnpm.
 
 ```sh
-yarn install --frozen-lockfile
-NODE_OPTIONS=--openssl-legacy-provider yarn start   # http://localhost:3000
-NODE_OPTIONS=--openssl-legacy-provider yarn build
-CI=true yarn test                                   # single run; without CI=true it watches
-CI=true yarn test src/App.test.js -t "test name"    # single file / single test
+pnpm install
+pnpm dev                                               # http://localhost:5173
+pnpm test                                              # single run (Vitest, jsdom)
+pnpm test src/ui/Tabs.test.tsx -t "selects on click"   # single file / single test
+pnpm lint
+pnpm build                                             # type check, then build into build/
+pnpm build:land                                        # regenerate src/globe/land-dots.json
 ```
 
-Linting is CRA's built-in ESLint (`react-app` config), reported by `start` and `build`; there is no separate lint script.
-
-The only test, `src/App.test.js`, is the unmodified CRA template and fails: it renders `<App />` without a router (the `BrowserRouter` lives in `src/index.js`) and looks for "learn react". Tests that render `App` or a page need a router wrapper.
+Types are only checked by `pnpm build`; run `npx tsc --noEmit` to check them alone. TypeScript is pinned to 6.x because typescript-eslint does not support 7 yet.
 
 ## Data pipeline
 
@@ -30,29 +30,30 @@ The only test, `src/App.test.js`, is the unmodified CRA template and fails: it r
 - Python dependencies are `requests` and `lxml`.
 - `data/output/` is gitignored, and the aggregate scripts don't create `data/output/aggregate/`; create it first.
 - `fetch/geocode_countries.py` reads the aggregated `core_users.json`, so it runs after `aggregate_core_users.py`.
-- Two upstream sources are gone (checked December 2026): `drupalcores.com`, which supplies the contributor list for `get_core_users.py`, and `restcountries.eu`, used by `geocode_countries.py`. Users and countries can't be refreshed without replacing them. The `flag` URLs in `countries.json` also point to `restcountries.eu`, so flags are broken in the UI.
+- Two upstream sources are gone (checked December 2026): `drupalcores.com`, which supplies the contributor list for `get_core_users.py`, and `restcountries.eu`, used by `geocode_countries.py`. Users and countries can't be refreshed without replacing them.
 
-`public/data-20191229/` is an archived snapshot that the app doesn't read.
+`public/data/meta.json` is not written by the pipeline. It holds the snapshot date and the greatest distance between two contributors; update it by hand when publishing new data.
 
-### Adding a Drupal major version
+`data/archive/2019-12-29/` is an old snapshot, kept out of `public/` so it is not deployed.
 
-Versions are keyed as `"8.x"`, `"9.x"`, etc. Two places need changing:
+### Drupal major versions
 
-- `keys` in `src/components/NivoBar.js` is a hardcoded list ending at `9.x`; other versions are silently not drawn.
-- `aggregate_core_project.py` takes the major version from the first character of the column name, so 10.x and 11.x would both be counted as `1.x`.
-
-When publishing new data, also update the values hardcoded in the UI: the "Last update" date in `src/layout/Footer.js` and the greatest distance between contributors in `src/pages/Home.js`.
+The app reads the versions from the files and orders them numerically (`compareVersions`), so a new major needs no frontend change. `aggregate_core_project.py` still takes the major version from the first character of the column name, so 10.x and 11.x would both be counted as `1.x`.
 
 ## Frontend
 
-`src/pages/UsersPages.js` and `src/pages/ProjectsPages.js` are section shells: `src/layout/Router.js` sends every sub-route to the shell, which picks the component to show with a `switch` on `location.pathname`. A new sub-page needs a route, a `case` and a tab link.
+One page, four chapters (`src/chapters/`), each inside a `<Chapter>` section with an anchor. There is no router: `layout/legacyRoutes.ts` sends the URLs of the 2020 site to the matching anchor.
 
-Data loading:
+- **Data**: `src/data/` is the only place that reads the JSON files. `load.ts` fetches the seven files, `selectors.ts` turns them into one typed `Dataset`, and `DataProvider` gives it to the page through `useData()`. Components never fetch and never see the raw file shapes. A file that fails to load replaces the page with an error naming it.
+- **Shared state**: `src/state/store.ts` (Zustand) holds what the globe and the lists have in common: what is pointed at, the pinned country, the arc, the current chapter. A selector that returns a new object on every call loops forever in Zustand 5: select `hover` and `pinned` separately and combine them with `activeSelection`.
+- **Globe**: `globe/Globe.tsx` and `globe/scene/` are the only code that imports three.js. `GlobeStage` loads them with a dynamic import after the first paint, so they stay in their own chunk; elsewhere, import from them as types only. The page has to work without the globe (no WebGL, chunk that fails to load).
+- `GlobeStage` has two layouts: fixed behind the content on wide screens, where the globe moves aside once Geography has scrolled away, and inline in Geography's `data-globe-slot` under 900px or with reduced motion.
+- The labels over the globe (country callout, arc labels, readout) are DOM elements moved every frame from `useFrame`, not 3D objects.
+- `globe/land-dots.json` is generated by `pnpm build:land`; don't edit it.
+- **Charts** (`src/charts/`) are hand-written SVG on D3 scales and shapes; there is no chart library. Each chart also renders its values as a visually hidden table.
+- **Styling**: CSS modules, with the tokens in `src/styles/tokens.css`. Amber (`--select`) means selected or highlighted and is never a data series. WebGL cannot read CSS variables, so the scene's colors are repeated in `globe/scene/constants.ts`: change both.
+- **Analytics**: `plugins/plausible.ts` injects the Plausible snippet into production builds only.
 
-- Pages fetch JSON themselves with `useEffect`; there is no shared store. `Home` and `UsersPages` each fetch `core_users.json` and `countries.json` and join them by country code in near-identical code, so change both together.
-- `.then(setLoaded(true))` calls the setter immediately, so `loaded` is true before the data arrives. Components first render with the initial `[]` and must tolerate missing fields (`usersData.countries` is `undefined`).
-- Fetch URLs are relative to the route depth (`../data/…`, `../../data/…`).
+Tests: `renderWithData()` from `src/test-utils.tsx` renders inside a `DataProvider` fed with the real files of `public/data/`, so tests assert on the published figures and change when the data does. jsdom has no WebGL: the scene is checked in a browser, and the logic worth unit testing lives in `globe/math.ts` and `globe/stage.ts`.
 
-Charts go through the `Nivo*` wrappers. Nivo's responsive charts fill their parent, so each needs a container with an explicit height: `.nivo-container` or `.nivo-container-height-{50,100,150}` in `src/App.css`.
-
-Styling is Bulma classes. `src/index.css` is mostly a compiled Bulma 0.7.5 build with a custom `purple` color, generated from `src/index.scss`. Nothing imports the SCSS and no script compiles it, so editing it has no effect by itself. `App.js` also loads stock Bulma 0.8 after it; put custom styles in `src/App.css`.
+The design and its reasons are in `docs/superpowers/specs/2026-12-10-drupal-earth-redesign-design.md`.

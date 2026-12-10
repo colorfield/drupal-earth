@@ -4,7 +4,8 @@ export const FOV = 30
 export const FILL = 0.78
 
 /** Radius of the globe on screen, in CSS pixels. */
-export const radiusPx = (size: { width: number; height: number }) => (FILL / 2) * Math.min(size.width, size.height)
+export const radiusPx = (size: { width: number; height: number }) =>
+  (FILL / 2) * Math.min(size.width, size.height)
 
 /** Scene colors. WebGL cannot read the CSS custom properties, so these mirror `styles/tokens.css`. */
 export const COLORS = {

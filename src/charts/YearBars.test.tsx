@@ -29,7 +29,7 @@ test('reads out the year pointed at or focused', async () => {
 })
 test('offers the values as a table to screen readers', () => {
   const { container } = setup()
-  const rows = within(container.querySelector('table.sr-only') as HTMLElement).getAllByRole('row')
+  const rows = within(container.querySelector('.sr-only table') as HTMLElement).getAllByRole('row')
   expect(rows).toHaveLength(21)
   expect(rows.find((r) => r.textContent!.startsWith('2008'))).toHaveTextContent('20086551,735')
 })

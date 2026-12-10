@@ -50,7 +50,13 @@ export function Rig({
   const group = useRef<Group>(null)
   const rotation = useRef<Rotation>({ yaw: -START.lon * DEG, pitch: START.lat * DEG })
   const drag = useRef<{ x: number; y: number; travelled: number } | null>(null)
-  const frame = useRef({ last: 0, released: -Infinity, reported: 0, target: null as string | null, cancelled: false })
+  const frame = useRef({
+    last: 0,
+    released: -Infinity,
+    reported: 0,
+    target: null as string | null,
+    cancelled: false,
+  })
   const canvas = useThree((state) => state.gl.domElement)
   const byCode = useMemo(() => new Map(countries.map((country) => [country.code, country])), [countries])
 
@@ -68,7 +74,11 @@ export function Rig({
       const dx = event.clientX - state.x
       const dy = event.clientY - state.y
       const wasDragging = dragging()
-      Object.assign(state, { x: event.clientX, y: event.clientY, travelled: state.travelled + Math.abs(dx) + Math.abs(dy) })
+      Object.assign(state, {
+        x: event.clientX,
+        y: event.clientY,
+        travelled: state.travelled + Math.abs(dx) + Math.abs(dy),
+      })
       if (!dragging()) return
       if (!wasDragging) {
         frame.current.cancelled = true
@@ -115,7 +125,11 @@ export function Rig({
     const store = useStore.getState()
     const selection = interactive ? activeSelection(store) : null
     const showArc = interactive && store.arc && !selection ? arcRotation : null
-    const key = selection ? `${selection.kind}:${selection.kind === 'country' ? selection.code : selection.name}` : showArc ? 'arc' : null
+    const key = selection
+      ? `${selection.kind}:${selection.kind === 'country' ? selection.code : selection.name}`
+      : showArc
+        ? 'arc'
+        : null
     if (key !== state.target) {
       state.target = key
       state.cancelled = false
@@ -123,11 +137,13 @@ export function Rig({
 
     // A country pointed at on the globe itself stays where it is: turning would move it from under the pointer.
     const country =
-      selection?.kind === 'country' && pointingRef.current !== selection.code ? byCode.get(selection.code) : undefined
+      selection?.kind === 'country' && pointingRef.current !== selection.code
+        ? byCode.get(selection.code)
+        : undefined
     const target = country ? rotationFor(country.lat, country.lon) : showArc
     const current = rotation.current
 
-    if (drag.current && (drag.current.travelled > DRAG_SLOP)) {
+    if (drag.current && drag.current.travelled > DRAG_SLOP) {
       // The pointer is in charge.
     } else if (target && !state.cancelled) {
       const ease = instant ? 1 : 1 - Math.exp(-dt * 4.5)

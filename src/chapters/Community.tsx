@@ -26,7 +26,11 @@ export function Community() {
       <Panel eyebrow="From the profile" title="Languages spoken">
         <RankedList label="Languages spoken" items={data.languages} />
       </Panel>
-      <Panel eyebrow="How they contribute" title="Contribution types" caption="A contributor can tick several types.">
+      <Panel
+        eyebrow="How they contribute"
+        title="Contribution types"
+        caption="A contributor can tick several types."
+      >
         <RankedList label="Contribution types" items={data.contributions} />
       </Panel>
       <Panel eyebrow="Where they meet" title="DrupalCons attended">
@@ -39,7 +43,12 @@ export function Community() {
           caption={`Top ${data.industries.length} of ${formatNumber(data.industriesTotal)} industries. Free-text answers; spellings that differ only by letter case are merged.`}
         >
           <div className={s.columns}>
-            <RankedList label="Industries" items={data.industries} initial={data.industries.length} expandable={false} />
+            <RankedList
+              label="Industries"
+              items={data.industries}
+              initial={data.industries.length}
+              expandable={false}
+            />
           </div>
         </Panel>
       </div>

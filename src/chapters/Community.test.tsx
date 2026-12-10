@@ -9,7 +9,9 @@ const rows = (title: string) => panel(title).getAllByRole('listitem')
 test('shows when contributors joined', async () => {
   await renderWithData(<Community />)
   const joined = panel('When contributors joined')
-  expect(joined.getByRole('img', { name: 'Contributors by the year their account was created' })).toBeInTheDocument()
+  expect(
+    joined.getByRole('img', { name: 'Contributors by the year their account was created' }),
+  ).toBeInTheDocument()
   expect(
     joined.getByText('5,419 contributors with a Drupal.org account, by the year it was created.'),
   ).toBeInTheDocument()

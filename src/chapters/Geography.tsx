@@ -33,7 +33,11 @@ export function Geography() {
     const ordered = orderCountries(countries, order)
     const ratio = order === 'perMillion'
     return {
-      items: ordered.map((c) => ({ key: c.code, label: c.name, value: ratio ? c.perMillion : c.contributors })),
+      items: ordered.map((c) => ({
+        key: c.code,
+        label: c.name,
+        value: ratio ? c.perMillion : c.contributors,
+      })),
       // Small countries reach extreme ratios; bars are scaled to the countries that are ranked.
       max: ratio
         ? Math.max(1, ...ordered.filter((c) => c.contributors >= MIN_FOR_RATIO).map((c) => c.perMillion))
@@ -68,8 +72,8 @@ export function Geography() {
           <p className="eyebrow">Greatest distance between two contributors</p>
           <p className={s.km}>{formatNumber(meta.distance.km)} km</p>
           <p className={s.between}>
-            {from?.name ?? meta.distance.from} ↔ {to?.name ?? meta.distance.to}. Half the Earth's circumference is
-            20,037 km.
+            {from?.name ?? meta.distance.from} ↔ {to?.name ?? meta.distance.to}. Half the Earth's
+            circumference is 20,037 km.
           </p>
           {from && to && (
             <button type="button" className={s.arc} aria-pressed={arc} onClick={toggleArc}>
@@ -81,7 +85,12 @@ export function Geography() {
         <aside className={s.rank}>
           <div className={s.rankHead}>
             <h2 className="eyebrow">Contributors by country</h2>
-            <Tabs label="Order of the ranking" tabs={ORDERS} active={order} onChange={(id) => setOrder(id as Order)} />
+            <Tabs
+              label="Order of the ranking"
+              tabs={ORDERS}
+              active={order}
+              onChange={(id) => setOrder(id as Order)}
+            />
           </div>
           <div className={s.rankBody} role="tabpanel" id={tabPanelId(order)} aria-labelledby={tabId(order)}>
             <RankedList
@@ -96,7 +105,9 @@ export function Geography() {
               onSelect={togglePin}
             />
             {order === 'perMillion' && (
-              <p className={s.note}>Countries with fewer than {MIN_FOR_RATIO} contributors are listed last.</p>
+              <p className={s.note}>
+                Countries with fewer than {MIN_FOR_RATIO} contributors are listed last.
+              </p>
             )}
           </div>
         </aside>

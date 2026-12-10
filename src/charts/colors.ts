@@ -4,7 +4,16 @@ const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i +
 
 function mix(a: string, b: string, t: number): string {
   const [ca, cb] = [channels(a), channels(b)]
-  return '#' + ca.map((v, i) => Math.round(v + (cb[i] - v) * t).toString(16).padStart(2, '0')).join('')
+  return (
+    '#' +
+    ca
+      .map((v, i) =>
+        Math.round(v + (cb[i] - v) * t)
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')
+  )
 }
 
 /**

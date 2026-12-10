@@ -1,6 +1,14 @@
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { useLayoutEffect, useMemo, useRef, type RefObject } from 'react'
-import { AdditiveBlending, Color, Matrix4, Quaternion, Vector3, type InstancedMesh, type ShaderMaterial } from 'three'
+import {
+  AdditiveBlending,
+  Color,
+  Matrix4,
+  Quaternion,
+  Vector3,
+  type InstancedMesh,
+  type ShaderMaterial,
+} from 'three'
 import type { CountryStat } from '../../data/types'
 import { activeSelection, useStore } from '../../state/store'
 import { columnHeight, latLonToVec3 } from '../math'
@@ -93,7 +101,8 @@ export function Columns({
   const active = useMemo(() => {
     const selection = interactive ? activeSelection({ hover, pinned }) : null
     return Float32Array.from(countries, (country) =>
-      selection && (selection.kind === 'country' ? selection.code === country.code : selection.name === country.region)
+      selection &&
+      (selection.kind === 'country' ? selection.code === country.code : selection.name === country.region)
         ? 1
         : 0,
     )
@@ -175,7 +184,11 @@ export function Columns({
 
   return (
     <>
-      <instancedMesh key={`bars-${countries.length}`} ref={bars} args={[undefined, undefined, countries.length]}>
+      <instancedMesh
+        key={`bars-${countries.length}`}
+        ref={bars}
+        args={[undefined, undefined, countries.length]}
+      >
         <cylinderGeometry args={[RADIUS, RADIUS, 1, 6, 1, true]}>
           <instancedBufferAttribute attach="attributes-aActive" args={[active, 1]} />
         </cylinderGeometry>

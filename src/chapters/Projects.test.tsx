@@ -12,7 +12,8 @@ test('charts core usage by major version', async () => {
   await renderWithData(<Projects />)
   const usage = panel('Core usage by major version')
   const chart = within(usage.getByRole('img', { name: 'Core usage by major version' }))
-  for (const version of ['5.x', '6.x', '7.x', '8.x', '9.x']) expect(chart.getByText(version)).toBeInTheDocument()
+  for (const version of ['5.x', '6.x', '7.x', '8.x', '9.x'])
+    expect(chart.getByText(version)).toBeInTheDocument()
   expect(usage.getByText('Average weekly installations per year, 2012–2020.')).toBeInTheDocument()
 })
 test('draws majors beyond 9.x, in order', async () => {
@@ -31,7 +32,9 @@ test('draws majors beyond 9.x, in order', async () => {
     </DataProvider>,
   )
   expect(await screen.findByText('Average weekly installations per year, 2023–2024.')).toBeInTheDocument()
-  const drawn = [...container.querySelectorAll('path[data-series]')].map((path) => path.getAttribute('data-series'))
+  const drawn = [...container.querySelectorAll('path[data-series]')].map((path) =>
+    path.getAttribute('data-series'),
+  )
   expect(drawn).toEqual(['9.x', '10.x', '11.x'])
 })
 test('lists modules first, with a tab per kind of project', async () => {

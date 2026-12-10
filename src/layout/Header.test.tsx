@@ -9,7 +9,12 @@ test('links to the four chapters and marks the current one', async () => {
   await renderWithData(<Header />)
   const nav = screen.getByRole('navigation', { name: 'Chapters' })
   const links = within(nav).getAllByRole('link')
-  expect(links.map((a) => a.getAttribute('href'))).toEqual(['#geography', '#community', '#projects', '#sources'])
+  expect(links.map((a) => a.getAttribute('href'))).toEqual([
+    '#geography',
+    '#community',
+    '#projects',
+    '#sources',
+  ])
 
   act(() => useStore.getState().setChapter('projects'))
   expect(within(nav).getByRole('link', { name: /Projects/ })).toHaveAttribute('aria-current', 'true')

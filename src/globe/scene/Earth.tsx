@@ -69,7 +69,10 @@ const LAND = {
 export function Earth({ blocking }: { blocking: boolean }) {
   const land = useRef<ShaderMaterial>(null)
   const sphere = useMemo(
-    () => ({ ...SPHERE, uniforms: { uLit: { value: new Color(COLORS.lit) }, uDark: { value: new Color(COLORS.dark) } } }),
+    () => ({
+      ...SPHERE,
+      uniforms: { uLit: { value: new Color(COLORS.lit) }, uDark: { value: new Color(COLORS.dark) } },
+    }),
     [],
   )
   const points = useMemo(

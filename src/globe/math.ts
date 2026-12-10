@@ -9,7 +9,11 @@ const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(mi
 export function latLonToVec3(lat: number, lon: number, radius = 1): Vec3 {
   const phi = lat * DEG
   const lambda = lon * DEG
-  return [radius * Math.cos(phi) * Math.sin(lambda), radius * Math.sin(phi), radius * Math.cos(phi) * Math.cos(lambda)]
+  return [
+    radius * Math.cos(phi) * Math.sin(lambda),
+    radius * Math.sin(phi),
+    radius * Math.cos(phi) * Math.cos(lambda),
+  ]
 }
 
 /** Height of a country's column above the surface, in sphere radii. */
@@ -57,7 +61,7 @@ export function shortestAngle(from: number, to: number): number {
 
 /** Latitude and longitude, in degrees, at the center of the view for a given rotation. */
 export function facing(yaw: number, pitch: number): { lat: number; lon: number } {
-  const lon = (((-yaw / DEG + 180) % 360) + 360) % 360 - 180
+  const lon = ((((-yaw / DEG + 180) % 360) + 360) % 360) - 180
   return { lat: pitch / DEG, lon }
 }
 
@@ -76,5 +80,8 @@ export function arcRotation(
   b: { lat: number; lon: number },
 ): { yaw: number; pitch: number } {
   const middle = vec3ToLatLon(arcPoints(a, b, 2, 0)[1])
-  return { yaw: -middle.lon * DEG, pitch: clamp(middle.lat - ARC_OFFSET, -ARC_MAX_PITCH, ARC_MAX_PITCH) * DEG }
+  return {
+    yaw: -middle.lon * DEG,
+    pitch: clamp(middle.lat - ARC_OFFSET, -ARC_MAX_PITCH, ARC_MAX_PITCH) * DEG,
+  }
 }

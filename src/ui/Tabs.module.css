@@ -12,6 +12,7 @@
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--muted);
   cursor: pointer;
 }

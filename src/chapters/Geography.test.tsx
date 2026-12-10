@@ -8,7 +8,8 @@ import { Geography } from './Geography'
 
 beforeEach(() => useStore.setState(useStore.getInitialState()))
 
-const countryRows = () => within(screen.getByRole('list', { name: 'Contributors by country' })).getAllByRole('listitem')
+const countryRows = () =>
+  within(screen.getByRole('list', { name: 'Contributors by country' })).getAllByRole('listitem')
 
 test('the headline gives the number of contributors and countries', async () => {
   await renderWithData(<Geography />)
@@ -26,7 +27,9 @@ test('the ranking starts with the United States and shows 8 of 106 countries', a
 })
 test('the ranking can be ordered per million inhabitants', async () => {
   await renderWithData(<Geography />)
-  expect(screen.queryByText('Countries with fewer than 10 contributors are listed last.')).not.toBeInTheDocument()
+  expect(
+    screen.queryByText('Countries with fewer than 10 contributors are listed last.'),
+  ).not.toBeInTheDocument()
   await userEvent.click(screen.getByRole('tab', { name: 'Per million' }))
   expect(countryRows()[0]).toHaveTextContent('01Belgium16.1')
   expect(screen.getByText('Countries with fewer than 10 contributors are listed last.')).toBeInTheDocument()
@@ -65,7 +68,9 @@ test('without one of the two countries, the distance is shown but no arc is offe
 })
 test('pointing at a continent selects it', async () => {
   await renderWithData(<Geography />)
-  const rows = within(screen.getByRole('list', { name: 'Contributors by continent' })).getAllByRole('listitem')
+  const rows = within(screen.getByRole('list', { name: 'Contributors by continent' })).getAllByRole(
+    'listitem',
+  )
   expect(rows[0]).toHaveTextContent('01Europe2,303')
   await userEvent.hover(within(rows[0]).getByRole('button'))
   expect(useStore.getState().hover).toEqual({ kind: 'region', name: 'Europe' })

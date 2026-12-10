@@ -50,7 +50,12 @@ export function Projects() {
         caption="Sites reporting each project, split by the Drupal version they run."
       >
         <div className={s.controls}>
-          <Tabs label="Contributed projects" tabs={KINDS} active={kind} onChange={(id) => setKind(id as ProjectType)} />
+          <Tabs
+            label="Contributed projects"
+            tabs={KINDS}
+            active={kind}
+            onChange={(id) => setKind(id as ProjectType)}
+          />
           <ul className={s.legend} aria-label="Drupal versions">
             {projectVersions.map((version) => (
               <li key={version} style={{ '--swatch': colors.get(version) } as CSSProperties}>

@@ -8,7 +8,17 @@ export function formatCoord(value: number): string {
 }
 
 /** Instrument dressing around the globe: corner brackets and two readouts. */
-export function Hud({ lat, lon, mapped, countries }: { lat: number; lon: number; mapped: number; countries: number }) {
+export function Hud({
+  lat,
+  lon,
+  mapped,
+  countries,
+}: {
+  lat: number
+  lon: number
+  mapped: number
+  countries: number
+}) {
   return (
     <>
       <i className={s.bracket} data-corner="tl" />

@@ -44,7 +44,9 @@ function HudFrame({
   useEffect(() => {
     reportRef.current = (next) =>
       setAt((previous) =>
-        Math.abs(previous.lat - next.lat) < 0.05 && Math.abs(previous.lon - next.lon) < 0.05 ? previous : next,
+        Math.abs(previous.lat - next.lat) < 0.05 && Math.abs(previous.lon - next.lon) < 0.05
+          ? previous
+          : next,
       )
     return () => {
       reportRef.current = null
@@ -88,7 +90,8 @@ export default function Globe({ countries, distance, interactive, autoRotate, pa
   }, [countries, distance])
 
   const selection = interactive ? activeSelection({ hover, pinned }) : null
-  const selected = selection?.kind === 'country' ? countries.find((c) => c.code === selection.code) : undefined
+  const selected =
+    selection?.kind === 'country' ? countries.find((c) => c.code === selection.code) : undefined
   const showArc = interactive && arcOn && arc !== null
 
   return (

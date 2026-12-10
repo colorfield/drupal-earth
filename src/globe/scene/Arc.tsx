@@ -1,6 +1,14 @@
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef, type RefObject } from 'react'
-import { AdditiveBlending, CatmullRomCurve3, DoubleSide, Quaternion, Vector3, type Group, type Mesh } from 'three'
+import {
+  AdditiveBlending,
+  CatmullRomCurve3,
+  DoubleSide,
+  Quaternion,
+  Vector3,
+  type Group,
+  type Mesh,
+} from 'three'
 import { arcPoints } from '../math'
 import { COLORS } from './constants'
 import { anchor } from './project'
@@ -75,7 +83,13 @@ export function Arc({
       </mesh>
       <mesh ref={halo}>
         <tubeGeometry args={[shape.curve, SEGMENTS, 0.016, SIDES, false]} />
-        <meshBasicMaterial color={COLORS.select} transparent opacity={0.16} blending={AdditiveBlending} depthWrite={false} />
+        <meshBasicMaterial
+          color={COLORS.select}
+          transparent
+          opacity={0.16}
+          blending={AdditiveBlending}
+          depthWrite={false}
+        />
       </mesh>
       {shape.ends.map((end, i) => (
         <mesh key={i} position={end.position} quaternion={end.quaternion}>

@@ -1,0 +1,47 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+}
+
+.project {
+  grid-row: span 2;
+  display: grid;
+}
+
+.prose {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+  max-width: 62ch;
+  color: var(--ink);
+}
+
+.sources {
+  margin-top: 10px;
+}
+
+.sources dt {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.sources dt:first-child {
+  margin-top: 0;
+}
+
+.sources dd {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+@media (max-width: 899px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

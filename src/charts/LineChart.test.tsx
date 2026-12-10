@@ -25,7 +25,7 @@ test('a line starts one point before its first non-zero value', () => {
 })
 test('offers the values as a table to screen readers', () => {
   const { container } = setup()
-  const table = container.querySelector('table.sr-only') as HTMLElement
+  const table = container.querySelector('.sr-only table') as HTMLElement
   const rows = within(table).getAllByRole('row')
   expect(rows).toHaveLength(4)
   expect(rows[3]).toHaveTextContent('2020305')
@@ -47,7 +47,11 @@ test('shows the values of the year pointed at', async () => {
 test('year labels next to the year pointed at give way to it', async () => {
   const years = Array.from({ length: 30 }, (_, i) => 1990 + i)
   const { container } = render(
-    <LineChart label="Long" x={years} series={[{ key: 'a', label: 'a', values: years.map((_, i) => i + 1) }]} />,
+    <LineChart
+      label="Long"
+      x={years}
+      series={[{ key: 'a', label: 'a', values: years.map((_, i) => i + 1) }]}
+    />,
   )
   const labels = () => [...container.querySelectorAll('text[data-tick]')].map((node) => node.textContent)
   expect(labels()).toContain('1990')

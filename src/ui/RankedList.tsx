@@ -114,7 +114,12 @@ export function RankedList({
       </ol>
       {expanded && visible.length === 0 && <p className={s.empty}>No match.</p>}
       {expandable && items.length > initial && (
-        <button type="button" className={s.more} aria-expanded={expanded} onClick={() => setExpanded((e) => !e)}>
+        <button
+          type="button"
+          className={s.more}
+          aria-expanded={expanded}
+          onClick={() => setExpanded((e) => !e)}
+        >
           {expanded ? 'Show fewer' : `Show all ${items.length}`}
         </button>
       )}

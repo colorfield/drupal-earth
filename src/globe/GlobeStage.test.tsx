@@ -10,7 +10,9 @@ const globeModule = vi.hoisted(() => ({ fails: false }))
 vi.mock('./Globe', () => ({
   get default() {
     if (globeModule.fails) throw new Error('chunk failed to load')
-    return (props: { interactive: boolean }) => <div data-testid="globe" data-interactive={props.interactive} />
+    return (props: { interactive: boolean }) => (
+      <div data-testid="globe" data-interactive={props.interactive} />
+    )
   },
 }))
 
@@ -20,7 +22,8 @@ const page = (
     <GlobeStage />
   </>
 )
-const ranking = () => within(screen.getByRole('list', { name: 'Contributors by country' })).getAllByRole('listitem')
+const ranking = () =>
+  within(screen.getByRole('list', { name: 'Contributors by country' })).getAllByRole('listitem')
 
 beforeEach(() => {
   globeModule.fails = false

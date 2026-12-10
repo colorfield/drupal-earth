@@ -15,8 +15,11 @@ import { ambientProgress, stageLayout } from './stage'
 import { hasWebGL } from './webgl'
 import s from './GlobeStage.module.css'
 
-/** How far the canvas extends under the panels on each side of the slot, in pixels. */
-const BLEED = 96
+/**
+ * How far the canvas extends beyond the slot on each side, in pixels: the margin the readout
+ * frame keeps from the canvas edge, so the frame lines up with the slot.
+ */
+const BLEED = 14
 
 /** The page works without the globe: if the 3D scene throws, it is simply removed. */
 class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -45,7 +48,9 @@ export function GlobeStage() {
   const layout = useSyncExternalStore(subscribeResize, () =>
     stageLayout({ width: window.innerWidth, reducedMotion }),
   )
-  const [loaded, setLoaded] = useState<{ Globe: ComponentType<GlobeProps>; slot: Element | null } | null>(null)
+  const [loaded, setLoaded] = useState<{ Globe: ComponentType<GlobeProps>; slot: Element | null } | null>(
+    null,
+  )
   const [ambient, setAmbient] = useState(false)
   const [tabHidden, setTabHidden] = useState(false)
   const [slotInView, setSlotInView] = useState(true)
@@ -90,7 +95,9 @@ export function GlobeStage() {
       request = 0
       const element = frame.current
       if (!element) return
-      const progress = geography ? ambientProgress(geography.getBoundingClientRect().bottom, window.innerHeight) : 0
+      const progress = geography
+        ? ambientProgress(geography.getBoundingClientRect().bottom, window.innerHeight)
+        : 0
       const rect = slot?.getBoundingClientRect()
       if (rect) {
         element.style.left = `${rect.left - BLEED}px`
