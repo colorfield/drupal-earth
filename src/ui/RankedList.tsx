@@ -26,6 +26,7 @@ export function RankedList({
   onHover,
   onSelect,
   segments,
+  divider,
 }: {
   /** Accessible name of the list. */
   label: string
@@ -44,6 +45,8 @@ export function RankedList({
   onSelect?: (key: string) => void
   /** Splits a row's bar into colored parts. */
   segments?: (item: RankedItem) => Segment[]
+  /** Announces a second group, which starts after this many items. */
+  divider?: { after: number; label: string }
 }) {
   const [expanded, setExpanded] = useState(false)
   const [query, setQuery] = useState('')
@@ -55,6 +58,7 @@ export function RankedList({
   const visible = expanded
     ? ranked.filter(({ item }) => !needle || item.label.toLowerCase().includes(needle))
     : ranked.slice(0, initial)
+  const dividerRank = divider && visible.find(({ rank }) => rank > divider.after)?.rank
   const interactive = Boolean(onHover || onSelect)
 
   return (
@@ -97,6 +101,7 @@ export function RankedList({
           )
           return (
             <li key={item.key} className={s.row} data-active={activeKey === item.key || undefined}>
+              {rank === dividerRank && <p className={s.divider}>{divider?.label}</p>}
               {interactive ? (
                 <button
                   type="button"

@@ -18,6 +18,9 @@ test('per-million order lists countries under 10 contributors last', () => {
   expect(o[0].perMillion).toBeCloseTo(16.08, 1)
   expect(o.at(-1)!.contributors).toBeLessThan(MIN_FOR_RATIO)
   expect(o).toHaveLength(106)
+  const few = o.filter((c) => c.contributors < MIN_FOR_RATIO)
+  expect(o.slice(-few.length)).toEqual(few)
+  expect(few).toEqual([...few].sort((x, y) => y.perMillion - x.perMillion))
 })
 test('regions', () => {
   expect(ds.regions.map((r) => [r.label, r.value])).toEqual([

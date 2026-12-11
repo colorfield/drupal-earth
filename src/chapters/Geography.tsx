@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useData } from '../data/DataProvider'
-import { formatNumber } from '../data/format'
+import { formatNumber, formatRatio } from '../data/format'
 import { MIN_FOR_RATIO, orderCountries } from '../data/selectors'
 import { activeSelection, useStore } from '../state/store'
 import { CountUp } from '../ui/CountUp'
@@ -15,8 +15,6 @@ const ORDERS: { id: Order; label: string }[] = [
   { id: 'count', label: 'Contributors' },
   { id: 'perMillion', label: 'Per million' },
 ]
-/** A territory without permanent residents has no ratio. */
-const oneDecimal = (value: number) => (value > 0 ? value.toFixed(1) : '—')
 
 /** Where contributors live: the headline figures, the globe, the country ranking and the continents. */
 export function Geography() {
@@ -33,6 +31,7 @@ export function Geography() {
   const ranking = useMemo(() => {
     const ordered = orderCountries(countries, order)
     const ratio = order === 'perMillion'
+    const enough = ordered.filter((c) => c.contributors >= MIN_FOR_RATIO)
     return {
       items: ordered.map((c) => ({
         key: c.code,
@@ -40,8 +39,9 @@ export function Geography() {
         value: ratio ? c.perMillion : c.contributors,
       })),
       // Small countries reach extreme ratios; bars are scaled to the countries that are ranked.
-      max: ratio
-        ? Math.max(1, ...ordered.filter((c) => c.contributors >= MIN_FOR_RATIO).map((c) => c.perMillion))
+      max: ratio ? Math.max(1, ...enough.map((c) => c.perMillion)) : undefined,
+      divider: ratio
+        ? { after: enough.length, label: `Fewer than ${MIN_FOR_RATIO} contributors` }
         : undefined,
     }
   }, [countries, order])
@@ -98,8 +98,9 @@ export function Geography() {
               label="Contributors by country"
               items={ranking.items}
               max={ranking.max}
+              divider={ranking.divider}
               searchable
-              formatValue={order === 'perMillion' ? oneDecimal : undefined}
+              formatValue={order === 'perMillion' ? formatRatio : undefined}
               activeKey={selection?.kind === 'country' ? selection.code : null}
               pinnedKey={pinned}
               onHover={(code) => setHover(code ? { kind: 'country', code } : null)}
@@ -108,6 +109,8 @@ export function Geography() {
             {order === 'perMillion' && (
               <p className={s.note}>
                 Countries with fewer than {MIN_FOR_RATIO} contributors are listed last.
+                {ranking.items.length < countries.length &&
+                  ' Territories without permanent residents are left out.'}
               </p>
             )}
           </div>

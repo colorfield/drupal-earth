@@ -1,6 +1,6 @@
 import { Canvas } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
-import { formatNumber } from '../data/format'
+import { contributorCount, formatNumber } from '../data/format'
 import type { CountryStat, Meta } from '../data/types'
 import { activeSelection, useStore } from '../state/store'
 import { useReducedMotion } from '../ui/hooks'
@@ -142,7 +142,7 @@ export default function Globe({
                   <path d="M0 24 24 0H144" />
                 </svg>
                 <span className={s.name}>{selected.name}</span>
-                <span className={s.count}>{formatNumber(selected.contributors)} contributors</span>
+                <span className={s.count}>{contributorCount(selected.contributors)}</span>
               </>
             )}
           </div>

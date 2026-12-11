@@ -6,6 +6,16 @@
   border-bottom: 1px solid var(--rule);
 }
 
+.divider {
+  padding: 20px 0 8px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .hit {
   display: grid;
   grid-template-columns: 26px 1fr auto;

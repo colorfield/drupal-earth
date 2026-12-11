@@ -53,12 +53,15 @@ function joinCountries(users: RawUsers, countries: RawCountries): CountryStat[] 
     .sort((a, b) => b.contributors - a.contributors)
 }
 
+/** A territory without permanent residents has no ratio, so it is left out of the order per million. */
 export function orderCountries(list: CountryStat[], order: 'count' | 'perMillion'): CountryStat[] {
   const byCount = [...list].sort((a, b) => b.contributors - a.contributors)
   if (order === 'count') return byCount
-  const enough = byCount.filter((c) => c.contributors >= MIN_FOR_RATIO)
-  const few = byCount.filter((c) => c.contributors < MIN_FOR_RATIO)
-  return [...enough.sort((a, b) => b.perMillion - a.perMillion), ...few]
+  const inhabited = byCount.filter((c) => c.population > 0)
+  const byRatio = (a: CountryStat, b: CountryStat) => b.perMillion - a.perMillion
+  const enough = inhabited.filter((c) => c.contributors >= MIN_FOR_RATIO)
+  const few = inhabited.filter((c) => c.contributors < MIN_FOR_RATIO)
+  return [...enough.sort(byRatio), ...few.sort(byRatio)]
 }
 
 function regionTotals(countries: CountryStat[]): RankedItem[] {

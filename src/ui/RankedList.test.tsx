@@ -95,3 +95,15 @@ test('a bar split into parts also gives the parts as text', () => {
   expect(rows()[0]).toHaveTextContent('7.x: 100, 8.x: 20')
   expect(rows()[1]).toHaveTextContent('7.x: 90, 8.x: 20')
 })
+test('a divider announces where a second group starts, also in search results', async () => {
+  const items = ['Alpha', 'Beta', 'Gamma', 'Delta'].map((label, i) => ({ key: label, label, value: 9 - i }))
+  render(
+    <RankedList label="Test" items={items} initial={2} searchable divider={{ after: 2, label: 'Small' }} />,
+  )
+  expect(screen.queryByText('Small')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Show all 4' }))
+  expect(screen.getAllByText('Small')).toHaveLength(1)
+  expect(screen.getAllByRole('listitem')[2]).toHaveTextContent('Small03Gamma')
+  await userEvent.type(screen.getByRole('searchbox'), 'delta')
+  expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('Small04Delta')
+})

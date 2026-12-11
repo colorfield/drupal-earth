@@ -79,7 +79,7 @@ test('the hero has a slot for the globe', async () => {
   const { container } = await renderWithData(<Geography />)
   expect(container.querySelector('[data-globe-slot]')).toBeInTheDocument()
 })
-test('a territory without residents has no ratio', async () => {
+test('a territory without residents is left out of the ranking per million, and the note says so', async () => {
   const dataset = realDataset()
   const [first, ...others] = dataset.countries
   const empty = { ...first, code: 'UM', name: 'Empty islands', population: 0, perMillion: 0, contributors: 1 }
@@ -88,6 +88,18 @@ test('a territory without residents has no ratio', async () => {
       <Geography />
     </DataProvider>,
   )
-  await userEvent.click(await screen.findByRole('tab', { name: 'Per million' }))
-  expect(countryRows()[5]).toHaveTextContent('06Empty islands—')
+  expect(await screen.findByText('Empty islands')).toBeInTheDocument()
+  expect(screen.queryByText(/without permanent residents/)).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('tab', { name: 'Per million' }))
+  expect(screen.queryByText('Empty islands')).not.toBeInTheDocument()
+  expect(countryRows()).toHaveLength(5)
+  expect(screen.getByText(/Territories without permanent residents are left out\./)).toBeInTheDocument()
+})
+test('per million, countries with few contributors form a second group', async () => {
+  await renderWithData(<Geography />)
+  await userEvent.click(screen.getByRole('tab', { name: 'Per million' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Show all 106' }))
+  expect(screen.getByText('Fewer than 10 contributors')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('tab', { name: 'Contributors' }))
+  expect(screen.queryByText('Fewer than 10 contributors')).not.toBeInTheDocument()
 })
