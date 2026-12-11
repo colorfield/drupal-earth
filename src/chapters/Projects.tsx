@@ -42,7 +42,7 @@ export function Projects() {
         title="Core usage by major version"
         caption={
           `Average weekly installations per year, ${coreUsage.years[0]}–${coreUsage.years.at(-1)}.` +
-          (hasUnknown ? ' Dashed: Drupal.org no longer publishes the figures of those years.' : '')
+          (hasUnknown ? ' Dashed: years for which Drupal.org no longer publishes the figures.' : '')
         }
       >
         <LineChart label="Core usage by major version" x={coreUsage.years} series={series} height={340} />

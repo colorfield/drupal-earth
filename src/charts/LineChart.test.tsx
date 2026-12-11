@@ -82,3 +82,14 @@ describe('a series with unknown years', () => {
     expect(within(table).getAllByRole('row')[3]).toHaveTextContent('2021unknown')
   })
 })
+test('writes millions as such on the axis', () => {
+  const { container } = render(
+    <LineChart
+      label="Large"
+      x={[2019, 2020]}
+      series={[{ key: 'a', label: 'a', values: [800000, 1200000] }]}
+    />,
+  )
+  expect(container.querySelector('svg')).toHaveTextContent('1.2M')
+  expect(container.querySelector('svg')).toHaveTextContent('800k')
+})

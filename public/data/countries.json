@@ -1,1 +1,863 @@
-{"FR": {"code": "FR", "name": "France", "population": 66710000, "demonym": "French", "area": 640679.0, "region": "Europe", "flag": "https://restcountries.eu/data/fra.svg", "latitude": 46.0, "longitude": 2.0}, "US": {"code": "US", "name": "United States of America", "population": 323947000, "demonym": "American", "area": 9629091.0, "region": "Americas", "flag": "https://restcountries.eu/data/usa.svg", "latitude": 38.0, "longitude": -97.0}, "NL": {"code": "NL", "name": "Netherlands", "population": 17019800, "demonym": "Dutch", "area": 41850.0, "region": "Europe", "flag": "https://restcountries.eu/data/nld.svg", "latitude": 52.5, "longitude": 5.75}, "BE": {"code": "BE", "name": "Belgium", "population": 11319511, "demonym": "Belgian", "area": 30528.0, "region": "Europe", "flag": "https://restcountries.eu/data/bel.svg", "latitude": 50.83333333, "longitude": 4.0}, "CH": {"code": "CH", "name": "Switzerland", "population": 8341600, "demonym": "Swiss", "area": 41284.0, "region": "Europe", "flag": "https://restcountries.eu/data/che.svg", "latitude": 47.0, "longitude": 8.0}, "DK": {"code": "DK", "name": "Denmark", "population": 5717014, "demonym": "Danish", "area": 43094.0, "region": "Europe", "flag": "https://restcountries.eu/data/dnk.svg", "latitude": 56.0, "longitude": 10.0}, "FI": {"code": "FI", "name": "Finland", "population": 5491817, "demonym": "Finnish", "area": 338424.0, "region": "Europe", "flag": "https://restcountries.eu/data/fin.svg", "latitude": 64.0, "longitude": 26.0}, "CA": {"code": "CA", "name": "Canada", "population": 36155487, "demonym": "Canadian", "area": 9984670.0, "region": "Americas", "flag": "https://restcountries.eu/data/can.svg", "latitude": 60.0, "longitude": -95.0}, "HU": {"code": "HU", "name": "Hungary", "population": 9823000, "demonym": "Hungarian", "area": 93028.0, "region": "Europe", "flag": "https://restcountries.eu/data/hun.svg", "latitude": 47.0, "longitude": 20.0}, "MX": {"code": "MX", "name": "Mexico", "population": 122273473, "demonym": "Mexican", "area": 1964375.0, "region": "Americas", "flag": "https://restcountries.eu/data/mex.svg", "latitude": 23.0, "longitude": -102.0}, "GB": {"code": "GB", "name": "United Kingdom of Great Britain and Northern Ireland", "population": 65110000, "demonym": "British", "area": 242900.0, "region": "Europe", "flag": "https://restcountries.eu/data/gbr.svg", "latitude": 54.0, "longitude": -2.0}, "GR": {"code": "GR", "name": "Greece", "population": 10858018, "demonym": "Greek", "area": 131990.0, "region": "Europe", "flag": "https://restcountries.eu/data/grc.svg", "latitude": 39.0, "longitude": 22.0}, "UA": {"code": "UA", "name": "Ukraine", "population": 42692393, "demonym": "Ukrainian", "area": 603700.0, "region": "Europe", "flag": "https://restcountries.eu/data/ukr.svg", "latitude": 49.0, "longitude": 32.0}, "AU": {"code": "AU", "name": "Australia", "population": 24117360, "demonym": "Australian", "area": 7692024.0, "region": "Oceania", "flag": "https://restcountries.eu/data/aus.svg", "latitude": -27.0, "longitude": 133.0}, "IN": {"code": "IN", "name": "India", "population": 1295210000, "demonym": "Indian", "area": 3287590.0, "region": "Asia", "flag": "https://restcountries.eu/data/ind.svg", "latitude": 20.0, "longitude": 77.0}, "DE": {"code": "DE", "name": "Germany", "population": 81770900, "demonym": "German", "area": 357114.0, "region": "Europe", "flag": "https://restcountries.eu/data/deu.svg", "latitude": 51.0, "longitude": 9.0}, "BD": {"code": "BD", "name": "Bangladesh", "population": 161006790, "demonym": "Bangladeshi", "area": 147570.0, "region": "Asia", "flag": "https://restcountries.eu/data/bgd.svg", "latitude": 24.0, "longitude": 90.0}, "EE": {"code": "EE", "name": "Estonia", "population": 1315944, "demonym": "Estonian", "area": 45227.0, "region": "Europe", "flag": "https://restcountries.eu/data/est.svg", "latitude": 59.0, "longitude": 26.0}, "CZ": {"code": "CZ", "name": "Czech Republic", "population": 10558524, "demonym": "Czech", "area": 78865.0, "region": "Europe", "flag": "https://restcountries.eu/data/cze.svg", "latitude": 49.75, "longitude": 15.5}, "ES": {"code": "ES", "name": "Spain", "population": 46438422, "demonym": "Spanish", "area": 505992.0, "region": "Europe", "flag": "https://restcountries.eu/data/esp.svg", "latitude": 40.0, "longitude": -4.0}, "SE": {"code": "SE", "name": "Sweden", "population": 9894888, "demonym": "Swedish", "area": 450295.0, "region": "Europe", "flag": "https://restcountries.eu/data/swe.svg", "latitude": 62.0, "longitude": 15.0}, "CL": {"code": "CL", "name": "Chile", "population": 18191900, "demonym": "Chilean", "area": 756102.0, "region": "Americas", "flag": "https://restcountries.eu/data/chl.svg", "latitude": -30.0, "longitude": -71.0}, "NO": {"code": "NO", "name": "Norway", "population": 5223256, "demonym": "Norwegian", "area": 323802.0, "region": "Europe", "flag": "https://restcountries.eu/data/nor.svg", "latitude": 62.0, "longitude": 10.0}, "GH": {"code": "GH", "name": "Ghana", "population": 27670174, "demonym": "Ghanaian", "area": 238533.0, "region": "Africa", "flag": "https://restcountries.eu/data/gha.svg", "latitude": 8.0, "longitude": -2.0}, "SK": {"code": "SK", "name": "Slovakia", "population": 5426252, "demonym": "Slovak", "area": 49037.0, "region": "Europe", "flag": "https://restcountries.eu/data/svk.svg", "latitude": 48.66666666, "longitude": 19.5}, "PH": {"code": "PH", "name": "Philippines", "population": 103279800, "demonym": "Filipino", "area": 342353.0, "region": "Asia", "flag": "https://restcountries.eu/data/phl.svg", "latitude": 13.0, "longitude": 122.0}, "RU": {"code": "RU", "name": "Russian Federation", "population": 146599183, "demonym": "Russian", "area": 17124442.0, "region": "Europe", "flag": "https://restcountries.eu/data/rus.svg", "latitude": 60.0, "longitude": 100.0}, "BA": {"code": "BA", "name": "Bosnia and Herzegovina", "population": 3531159, "demonym": "Bosnian, Herzegovinian", "area": 51209.0, "region": "Europe", "flag": "https://restcountries.eu/data/bih.svg", "latitude": 44.0, "longitude": 18.0}, "IT": {"code": "IT", "name": "Italy", "population": 60665551, "demonym": "Italian", "area": 301336.0, "region": "Europe", "flag": "https://restcountries.eu/data/ita.svg", "latitude": 42.83333333, "longitude": 12.83333333}, "IR": {"code": "IR", "name": "Iran (Islamic Republic of)", "population": 79369900, "demonym": "Iranian", "area": 1648195.0, "region": "Asia", "flag": "https://restcountries.eu/data/irn.svg", "latitude": 32.0, "longitude": 53.0}, "VN": {"code": "VN", "name": "Viet Nam", "population": 92700000, "demonym": "Vietnamese", "area": 331212.0, "region": "Asia", "flag": "https://restcountries.eu/data/vnm.svg", "latitude": 16.16666666, "longitude": 107.83333333}, "NZ": {"code": "NZ", "name": "New Zealand", "population": 4697854, "demonym": "New Zealander", "area": 270467.0, "region": "Oceania", "flag": "https://restcountries.eu/data/nzl.svg", "latitude": -41.0, "longitude": 174.0}, "CN": {"code": "CN", "name": "China", "population": 1377422166, "demonym": "Chinese", "area": 9640011.0, "region": "Asia", "flag": "https://restcountries.eu/data/chn.svg", "latitude": 35.0, "longitude": 105.0}, "RO": {"code": "RO", "name": "Romania", "population": 19861408, "demonym": "Romanian", "area": 238391.0, "region": "Europe", "flag": "https://restcountries.eu/data/rou.svg", "latitude": 46.0, "longitude": 25.0}, "BR": {"code": "BR", "name": "Brazil", "population": 206135893, "demonym": "Brazilian", "area": 8515767.0, "region": "Americas", "flag": "https://restcountries.eu/data/bra.svg", "latitude": -10.0, "longitude": -55.0}, "MA": {"code": "MA", "name": "Morocco", "population": 33337529, "demonym": "Moroccan", "area": 446550.0, "region": "Africa", "flag": "https://restcountries.eu/data/mar.svg", "latitude": 32.0, "longitude": -5.0}, "HK": {"code": "HK", "name": "Hong Kong", "population": 7324300, "demonym": "Chinese", "area": 1104.0, "region": "Asia", "flag": "https://restcountries.eu/data/hkg.svg", "latitude": 22.25, "longitude": 114.16666666}, "TR": {"code": "TR", "name": "Turkey", "population": 78741053, "demonym": "Turkish", "area": 783562.0, "region": "Asia", "flag": "https://restcountries.eu/data/tur.svg", "latitude": 39.0, "longitude": 35.0}, "AR": {"code": "AR", "name": "Argentina", "population": 43590400, "demonym": "Argentinean", "area": 2780400.0, "region": "Americas", "flag": "https://restcountries.eu/data/arg.svg", "latitude": -34.0, "longitude": -64.0}, "IE": {"code": "IE", "name": "Ireland", "population": 6378000, "demonym": "Irish", "area": 70273.0, "region": "Europe", "flag": "https://restcountries.eu/data/irl.svg", "latitude": 53.0, "longitude": -8.0}, "IL": {"code": "IL", "name": "Israel", "population": 8527400, "demonym": "Israeli", "area": 20770.0, "region": "Asia", "flag": "https://restcountries.eu/data/isr.svg", "latitude": 31.5, "longitude": 34.75}, "NI": {"code": "NI", "name": "Nicaragua", "population": 6262703, "demonym": "Nicaraguan", "area": 130373.0, "region": "Americas", "flag": "https://restcountries.eu/data/nic.svg", "latitude": 13.0, "longitude": -85.0}, "PY": {"code": "PY", "name": "Paraguay", "population": 6854536, "demonym": "Paraguayan", "area": 406752.0, "region": "Americas", "flag": "https://restcountries.eu/data/pry.svg", "latitude": -23.0, "longitude": -58.0}, "SG": {"code": "SG", "name": "Singapore", "population": 5535000, "demonym": "Singaporean", "area": 710.0, "region": "Asia", "flag": "https://restcountries.eu/data/sgp.svg", "latitude": 1.36666666, "longitude": 103.8}, "GL": {"code": "GL", "name": "Greenland", "population": 55847, "demonym": "Greenlandic", "area": 2166086.0, "region": "Americas", "flag": "https://restcountries.eu/data/grl.svg", "latitude": 72.0, "longitude": -40.0}, "PL": {"code": "PL", "name": "Poland", "population": 38437239, "demonym": "Polish", "area": 312679.0, "region": "Europe", "flag": "https://restcountries.eu/data/pol.svg", "latitude": 52.0, "longitude": 20.0}, "AT": {"code": "AT", "name": "Austria", "population": 8725931, "demonym": "Austrian", "area": 83871.0, "region": "Europe", "flag": "https://restcountries.eu/data/aut.svg", "latitude": 47.33333333, "longitude": 13.33333333}, "KR": {"code": "KR", "name": "Korea (Republic of)", "population": 50801405, "demonym": "South Korean", "area": 100210.0, "region": "Asia", "flag": "https://restcountries.eu/data/kor.svg", "latitude": 37.0, "longitude": 127.5}, "JO": {"code": "JO", "name": "Jordan", "population": 9531712, "demonym": "Jordanian", "area": 89342.0, "region": "Asia", "flag": "https://restcountries.eu/data/jor.svg", "latitude": 31.0, "longitude": 36.0}, "ZA": {"code": "ZA", "name": "South Africa", "population": 55653654, "demonym": "South African", "area": 1221037.0, "region": "Africa", "flag": "https://restcountries.eu/data/zaf.svg", "latitude": -29.0, "longitude": 24.0}, "PT": {"code": "PT", "name": "Portugal", "population": 10374822, "demonym": "Portuguese", "area": 92090.0, "region": "Europe", "flag": "https://restcountries.eu/data/prt.svg", "latitude": 39.5, "longitude": -8.0}, "KH": {"code": "KH", "name": "Cambodia", "population": 15626444, "demonym": "Cambodian", "area": 181035.0, "region": "Asia", "flag": "https://restcountries.eu/data/khm.svg", "latitude": 13.0, "longitude": 105.0}, "LT": {"code": "LT", "name": "Lithuania", "population": 2872294, "demonym": "Lithuanian", "area": 65300.0, "region": "Europe", "flag": "https://restcountries.eu/data/ltu.svg", "latitude": 56.0, "longitude": 24.0}, "JP": {"code": "JP", "name": "Japan", "population": 126960000, "demonym": "Japanese", "area": 377930.0, "region": "Asia", "flag": "https://restcountries.eu/data/jpn.svg", "latitude": 36.0, "longitude": 138.0}, "TN": {"code": "TN", "name": "Tunisia", "population": 11154400, "demonym": "Tunisian", "area": 163610.0, "region": "Africa", "flag": "https://restcountries.eu/data/tun.svg", "latitude": 34.0, "longitude": 9.0}, "PE": {"code": "PE", "name": "Peru", "population": 31488700, "demonym": "Peruvian", "area": 1285216.0, "region": "Americas", "flag": "https://restcountries.eu/data/per.svg", "latitude": -10.0, "longitude": -76.0}, "RS": {"code": "RS", "name": "Serbia", "population": 7076372, "demonym": "Serbian", "area": 88361.0, "region": "Europe", "flag": "https://restcountries.eu/data/srb.svg", "latitude": 44.0, "longitude": 21.0}, "CR": {"code": "CR", "name": "Costa Rica", "population": 4890379, "demonym": "Costa Rican", "area": 51100.0, "region": "Americas", "flag": "https://restcountries.eu/data/cri.svg", "latitude": 10.0, "longitude": -84.0}, "CO": {"code": "CO", "name": "Colombia", "population": 48759958, "demonym": "Colombian", "area": 1141748.0, "region": "Americas", "flag": "https://restcountries.eu/data/col.svg", "latitude": 4.0, "longitude": -72.0}, "MD": {"code": "MD", "name": "Moldova (Republic of)", "population": 3553100, "demonym": "Moldovan", "area": 33846.0, "region": "Europe", "flag": "https://restcountries.eu/data/mda.svg", "latitude": 47.0, "longitude": 29.0}, "LV": {"code": "LV", "name": "Latvia", "population": 1961600, "demonym": "Latvian", "area": 64559.0, "region": "Europe", "flag": "https://restcountries.eu/data/lva.svg", "latitude": 57.0, "longitude": 25.0}, "KE": {"code": "KE", "name": "Kenya", "population": 47251000, "demonym": "Kenyan", "area": 580367.0, "region": "Africa", "flag": "https://restcountries.eu/data/ken.svg", "latitude": 1.0, "longitude": 38.0}, "SA": {"code": "SA", "name": "Saudi Arabia", "population": 32248200, "demonym": "Saudi Arabian", "area": 2149690.0, "region": "Asia", "flag": "https://restcountries.eu/data/sau.svg", "latitude": 25.0, "longitude": 45.0}, "BG": {"code": "BG", "name": "Bulgaria", "population": 7153784, "demonym": "Bulgarian", "area": 110879.0, "region": "Europe", "flag": "https://restcountries.eu/data/bgr.svg", "latitude": 43.0, "longitude": 25.0}, "MU": {"code": "MU", "name": "Mauritius", "population": 1262879, "demonym": "Mauritian", "area": 2040.0, "region": "Africa", "flag": "https://restcountries.eu/data/mus.svg", "latitude": -20.28333333, "longitude": 57.55}, "UG": {"code": "UG", "name": "Uganda", "population": 33860700, "demonym": "Ugandan", "area": 241550.0, "region": "Africa", "flag": "https://restcountries.eu/data/uga.svg", "latitude": 1.0, "longitude": 32.0}, "VE": {"code": "VE", "name": "Venezuela (Bolivarian Republic of)", "population": 31028700, "demonym": "Venezuelan", "area": 916445.0, "region": "Americas", "flag": "https://restcountries.eu/data/ven.svg", "latitude": 8.0, "longitude": -66.0}, "TW": {"code": "TW", "name": "Taiwan", "population": 23503349, "demonym": "Taiwanese", "area": 36193.0, "region": "Asia", "flag": "https://restcountries.eu/data/twn.svg", "latitude": 23.5, "longitude": 121.0}, "LU": {"code": "LU", "name": "Luxembourg", "population": 576200, "demonym": "Luxembourger", "area": 2586.0, "region": "Europe", "flag": "https://restcountries.eu/data/lux.svg", "latitude": 49.75, "longitude": 6.16666666}, "HR": {"code": "HR", "name": "Croatia", "population": 4190669, "demonym": "Croatian", "area": 56594.0, "region": "Europe", "flag": "https://restcountries.eu/data/hrv.svg", "latitude": 45.16666666, "longitude": 15.5}, "BY": {"code": "BY", "name": "Belarus", "population": 9498700, "demonym": "Belarusian", "area": 207600.0, "region": "Europe", "flag": "https://restcountries.eu/data/blr.svg", "latitude": 53.0, "longitude": 28.0}, "SY": {"code": "SY", "name": "Syrian Arab Republic", "population": 18564000, "demonym": "Syrian", "area": 185180.0, "region": "Asia", "flag": "https://restcountries.eu/data/syr.svg", "latitude": 35.0, "longitude": 38.0}, "LK": {"code": "LK", "name": "Sri Lanka", "population": 20966000, "demonym": "Sri Lankan", "area": 65610.0, "region": "Asia", "flag": "https://restcountries.eu/data/lka.svg", "latitude": 7.0, "longitude": 81.0}, "SI": {"code": "SI", "name": "Slovenia", "population": 2064188, "demonym": "Slovene", "area": 20273.0, "region": "Europe", "flag": "https://restcountries.eu/data/svn.svg", "latitude": 46.11666666, "longitude": 14.81666666}, "EC": {"code": "EC", "name": "Ecuador", "population": 16545799, "demonym": "Ecuadorean", "area": 276841.0, "region": "Americas", "flag": "https://restcountries.eu/data/ecu.svg", "latitude": -2.0, "longitude": -77.5}, "ID": {"code": "ID", "name": "Indonesia", "population": 258705000, "demonym": "Indonesian", "area": 1904569.0, "region": "Asia", "flag": "https://restcountries.eu/data/idn.svg", "latitude": -5.0, "longitude": 120.0}, "GE": {"code": "GE", "name": "Georgia", "population": 3720400, "demonym": "Georgian", "area": 69700.0, "region": "Asia", "flag": "https://restcountries.eu/data/geo.svg", "latitude": 42.0, "longitude": 43.5}, "BO": {"code": "BO", "name": "Bolivia (Plurinational State of)", "population": 10985059, "demonym": "Bolivian", "area": 1098581.0, "region": "Americas", "flag": "https://restcountries.eu/data/bol.svg", "latitude": -17.0, "longitude": -65.0}, "EG": {"code": "EG", "name": "Egypt", "population": 91290000, "demonym": "Egyptian", "area": 1002450.0, "region": "Africa", "flag": "https://restcountries.eu/data/egy.svg", "latitude": 27.0, "longitude": 30.0}, "IQ": {"code": "IQ", "name": "Iraq", "population": 37883543, "demonym": "Iraqi", "area": 438317.0, "region": "Asia", "flag": "https://restcountries.eu/data/irq.svg", "latitude": 33.0, "longitude": 44.0}, "MG": {"code": "MG", "name": "Madagascar", "population": 22434363, "demonym": "Malagasy", "area": 587041.0, "region": "Africa", "flag": "https://restcountries.eu/data/mdg.svg", "latitude": -20.0, "longitude": 47.0}, "TT": {"code": "TT", "name": "Trinidad and Tobago", "population": 1349667, "demonym": "Trinidadian", "area": 5130.0, "region": "Americas", "flag": "https://restcountries.eu/data/tto.svg", "latitude": 11.0, "longitude": -61.0}, "PR": {"code": "PR", "name": "Puerto Rico", "population": 3474182, "demonym": "Puerto Rican", "area": 8870.0, "region": "Americas", "flag": "https://restcountries.eu/data/pri.svg", "latitude": 18.25, "longitude": -66.5}, "PA": {"code": "PA", "name": "Panama", "population": 3814672, "demonym": "Panamanian", "area": 75417.0, "region": "Americas", "flag": "https://restcountries.eu/data/pan.svg", "latitude": 9.0, "longitude": -80.0}, "TH": {"code": "TH", "name": "Thailand", "population": 65327652, "demonym": "Thai", "area": 513120.0, "region": "Asia", "flag": "https://restcountries.eu/data/tha.svg", "latitude": 15.0, "longitude": 100.0}, "IS": {"code": "IS", "name": "Iceland", "population": 334300, "demonym": "Icelander", "area": 103000.0, "region": "Europe", "flag": "https://restcountries.eu/data/isl.svg", "latitude": 65.0, "longitude": -18.0}, "AM": {"code": "AM", "name": "Armenia", "population": 2994400, "demonym": "Armenian", "area": 29743.0, "region": "Asia", "flag": "https://restcountries.eu/data/arm.svg", "latitude": 40.0, "longitude": 45.0}, "NG": {"code": "NG", "name": "Nigeria", "population": 186988000, "demonym": "Nigerian", "area": 923768.0, "region": "Africa", "flag": "https://restcountries.eu/data/nga.svg", "latitude": 10.0, "longitude": 8.0}, "YE": {"code": "YE", "name": "Yemen", "population": 27478000, "demonym": "Yemeni", "area": 527968.0, "region": "Asia", "flag": "https://restcountries.eu/data/yem.svg", "latitude": 15.0, "longitude": 48.0}, "SZ": {"code": "SZ", "name": "Swaziland", "population": 1132657, "demonym": "Swazi", "area": 17364.0, "region": "Africa", "flag": "https://restcountries.eu/data/swz.svg", "latitude": -26.5, "longitude": 31.5}, "SH": {"code": "SH", "name": "Saint Helena, Ascension and Tristan da Cunha", "population": 4255, "demonym": "Saint Helenian", "area": null, "region": "Africa", "flag": "https://restcountries.eu/data/shn.svg", "latitude": -15.95, "longitude": -5.7}, "MY": {"code": "MY", "name": "Malaysia", "population": 31405416, "demonym": "Malaysian", "area": 330803.0, "region": "Asia", "flag": "https://restcountries.eu/data/mys.svg", "latitude": 2.5, "longitude": 112.5}, "KZ": {"code": "KZ", "name": "Kazakhstan", "population": 17753200, "demonym": "Kazakhstani", "area": 2724900.0, "region": "Asia", "flag": "https://restcountries.eu/data/kaz.svg", "latitude": 48.0, "longitude": 68.0}, "PK": {"code": "PK", "name": "Pakistan", "population": 194125062, "demonym": "Pakistani", "area": 881912.0, "region": "Asia", "flag": "https://restcountries.eu/data/pak.svg", "latitude": 30.0, "longitude": 70.0}, "CU": {"code": "CU", "name": "Cuba", "population": 11239004, "demonym": "Cuban", "area": 109884.0, "region": "Americas", "flag": "https://restcountries.eu/data/cub.svg", "latitude": 21.5, "longitude": -80.0}, "NE": {"code": "NE", "name": "Niger", "population": 20715000, "demonym": "Nigerien", "area": 1267000.0, "region": "Africa", "flag": "https://restcountries.eu/data/ner.svg", "latitude": 16.0, "longitude": 8.0}, "PS": {"code": "PS", "name": "Palestine, State of", "population": 4682467, "demonym": "Palestinian", "area": null, "region": "Asia", "flag": "https://restcountries.eu/data/pse.svg", "latitude": 31.9, "longitude": 35.2}, "AE": {"code": "AE", "name": "United Arab Emirates", "population": 9856000, "demonym": "Emirati", "area": 83600.0, "region": "Asia", "flag": "https://restcountries.eu/data/are.svg", "latitude": 24.0, "longitude": 54.0}, "AF": {"code": "AF", "name": "Afghanistan", "population": 27657145, "demonym": "Afghan", "area": 652230.0, "region": "Asia", "flag": "https://restcountries.eu/data/afg.svg", "latitude": 33.0, "longitude": 65.0}, "NP": {"code": "NP", "name": "Nepal", "population": 28431500, "demonym": "Nepalese", "area": 147181.0, "region": "Asia", "flag": "https://restcountries.eu/data/npl.svg", "latitude": 28.0, "longitude": 84.0}, "ET": {"code": "ET", "name": "Ethiopia", "population": 92206005, "demonym": "Ethiopian", "area": 1104300.0, "region": "Africa", "flag": "https://restcountries.eu/data/eth.svg", "latitude": 8.0, "longitude": 38.0}, "BH": {"code": "BH", "name": "Bahrain", "population": 1404900, "demonym": "Bahraini", "area": 765.0, "region": "Asia", "flag": "https://restcountries.eu/data/bhr.svg", "latitude": 26.0, "longitude": 50.55}, "LB": {"code": "LB", "name": "Lebanon", "population": 5988000, "demonym": "Lebanese", "area": 10452.0, "region": "Asia", "flag": "https://restcountries.eu/data/lbn.svg", "latitude": 33.83333333, "longitude": 35.83333333}, "UY": {"code": "UY", "name": "Uruguay", "population": 3480222, "demonym": "Uruguayan", "area": 181034.0, "region": "Americas", "flag": "https://restcountries.eu/data/ury.svg", "latitude": -33.0, "longitude": -56.0}, "SR": {"code": "SR", "name": "Suriname", "population": 541638, "demonym": "Surinamer", "area": 163820.0, "region": "Americas", "flag": "https://restcountries.eu/data/sur.svg", "latitude": 4.0, "longitude": -56.0}, "BF": {"code": "BF", "name": "Burkina Faso", "population": 19034397, "demonym": "Burkinabe", "area": 272967.0, "region": "Africa", "flag": "https://restcountries.eu/data/bfa.svg", "latitude": 13.0, "longitude": -2.0}}
+{
+ "US": {
+  "name": "United States",
+  "population": 341784857,
+  "region": "Americas",
+  "latitude": 38,
+  "longitude": -97
+ },
+ "IN": {
+  "name": "India",
+  "population": 1463865525,
+  "region": "Asia",
+  "latitude": 20,
+  "longitude": 77
+ },
+ "GB": {
+  "name": "United Kingdom",
+  "population": 69487000,
+  "region": "Europe",
+  "latitude": 54,
+  "longitude": -2
+ },
+ "CA": {
+  "name": "Canada",
+  "population": 41651653,
+  "region": "Americas",
+  "latitude": 60,
+  "longitude": -95
+ },
+ "DE": {
+  "name": "Germany",
+  "population": 83491249,
+  "region": "Europe",
+  "latitude": 51,
+  "longitude": 9
+ },
+ "FR": {
+  "name": "France",
+  "population": 68720337,
+  "region": "Europe",
+  "latitude": 46,
+  "longitude": 2
+ },
+ "NL": {
+  "name": "Netherlands",
+  "population": 18087633,
+  "region": "Europe",
+  "latitude": 52.5,
+  "longitude": 5.75
+ },
+ "BE": {
+  "name": "Belgium",
+  "population": 11941781,
+  "region": "Europe",
+  "latitude": 50.83333333,
+  "longitude": 4
+ },
+ "AU": {
+  "name": "Australia",
+  "population": 27614411,
+  "region": "Oceania",
+  "latitude": -27,
+  "longitude": 133
+ },
+ "UA": {
+  "name": "Ukraine",
+  "population": 38980376,
+  "region": "Europe",
+  "latitude": 49,
+  "longitude": 32
+ },
+ "ES": {
+  "name": "Spain",
+  "population": 49355143,
+  "region": "Europe",
+  "latitude": 40,
+  "longitude": -4
+ },
+ "CH": {
+  "name": "Switzerland",
+  "population": 9092436,
+  "region": "Europe",
+  "latitude": 47,
+  "longitude": 8
+ },
+ "BR": {
+  "name": "Brazil",
+  "population": 212812405,
+  "region": "Americas",
+  "latitude": -10,
+  "longitude": -55
+ },
+ "IT": {
+  "name": "Italy",
+  "population": 58915656,
+  "region": "Europe",
+  "latitude": 42.83333333,
+  "longitude": 12.83333333
+ },
+ "FI": {
+  "name": "Finland",
+  "population": 5646436,
+  "region": "Europe",
+  "latitude": 64,
+  "longitude": 26
+ },
+ "RU": {
+  "name": "Russia",
+  "population": 143513328,
+  "region": "Europe",
+  "latitude": 60,
+  "longitude": 100
+ },
+ "HU": {
+  "name": "Hungary",
+  "population": 9514251,
+  "region": "Europe",
+  "latitude": 47,
+  "longitude": 20
+ },
+ "SE": {
+  "name": "Sweden",
+  "population": 10596620,
+  "region": "Europe",
+  "latitude": 62,
+  "longitude": 15
+ },
+ "DK": {
+  "name": "Denmark",
+  "population": 6009169,
+  "region": "Europe",
+  "latitude": 56,
+  "longitude": 10
+ },
+ "PL": {
+  "name": "Poland",
+  "population": 36435861,
+  "region": "Europe",
+  "latitude": 52,
+  "longitude": 20
+ },
+ "NZ": {
+  "name": "New Zealand",
+  "population": 5324700,
+  "region": "Oceania",
+  "latitude": -41,
+  "longitude": 174
+ },
+ "RO": {
+  "name": "Romania",
+  "population": 19020271,
+  "region": "Europe",
+  "latitude": 46,
+  "longitude": 25
+ },
+ "AT": {
+  "name": "Austria",
+  "population": 9208163,
+  "region": "Europe",
+  "latitude": 47.33333333,
+  "longitude": 13.33333333
+ },
+ "GR": {
+  "name": "Greece",
+  "population": 10413962,
+  "region": "Europe",
+  "latitude": 39,
+  "longitude": 22
+ },
+ "NO": {
+  "name": "Norway",
+  "population": 5610870,
+  "region": "Europe",
+  "latitude": 62,
+  "longitude": 10
+ },
+ "AR": {
+  "name": "Argentina",
+  "population": 45851378,
+  "region": "Americas",
+  "latitude": -34,
+  "longitude": -64
+ },
+ "CZ": {
+  "name": "Czechia",
+  "population": 10886878,
+  "region": "Europe",
+  "latitude": 49.75,
+  "longitude": 15.5
+ },
+ "RS": {
+  "name": "Serbia",
+  "population": 6549143,
+  "region": "Europe",
+  "latitude": 44,
+  "longitude": 21
+ },
+ "CO": {
+  "name": "Colombia",
+  "population": 53425635,
+  "region": "Americas",
+  "latitude": 4,
+  "longitude": -72
+ },
+ "PT": {
+  "name": "Portugal",
+  "population": 10804871,
+  "region": "Europe",
+  "latitude": 39.5,
+  "longitude": -8
+ },
+ "CN": {
+  "name": "China",
+  "population": 1406585000,
+  "region": "Asia",
+  "latitude": 35,
+  "longitude": 105
+ },
+ "JP": {
+  "name": "Japan",
+  "population": 123366734,
+  "region": "Asia",
+  "latitude": 36,
+  "longitude": 138
+ },
+ "IE": {
+  "name": "Ireland",
+  "population": 5484367,
+  "region": "Europe",
+  "latitude": 53,
+  "longitude": -8
+ },
+ "IL": {
+  "name": "Israel",
+  "population": 10122800,
+  "region": "Asia",
+  "latitude": 31.47,
+  "longitude": 35.13
+ },
+ "BG": {
+  "name": "Bulgaria",
+  "population": 6433302,
+  "region": "Europe",
+  "latitude": 43,
+  "longitude": 25
+ },
+ "BY": {
+  "name": "Belarus",
+  "population": 9085991,
+  "region": "Europe",
+  "latitude": 53,
+  "longitude": 28
+ },
+ "PH": {
+  "name": "Philippines",
+  "population": 116786962,
+  "region": "Asia",
+  "latitude": 13,
+  "longitude": 122
+ },
+ "ZA": {
+  "name": "South Africa",
+  "population": 64747319,
+  "region": "Africa",
+  "latitude": -29,
+  "longitude": 24
+ },
+ "EE": {
+  "name": "Estonia",
+  "population": 1366475,
+  "region": "Europe",
+  "latitude": 59,
+  "longitude": 26
+ },
+ "SI": {
+  "name": "Slovenia",
+  "population": 2130986,
+  "region": "Europe",
+  "latitude": 46.11666666,
+  "longitude": 14.81666666
+ },
+ "CR": {
+  "name": "Costa Rica",
+  "population": 5152950,
+  "region": "Americas",
+  "latitude": 10,
+  "longitude": -84
+ },
+ "SK": {
+  "name": "Slovakia",
+  "population": 5413813,
+  "region": "Europe",
+  "latitude": 48.66666666,
+  "longitude": 19.5
+ },
+ "ID": {
+  "name": "Indonesia",
+  "population": 285721236,
+  "region": "Asia",
+  "latitude": -5,
+  "longitude": 120
+ },
+ "PE": {
+  "name": "Peru",
+  "population": 34576665,
+  "region": "Americas",
+  "latitude": -10,
+  "longitude": -76
+ },
+ "LV": {
+  "name": "Latvia",
+  "population": 1847785,
+  "region": "Europe",
+  "latitude": 57,
+  "longitude": 25
+ },
+ "MD": {
+  "name": "Moldova",
+  "population": 2360527,
+  "region": "Europe",
+  "latitude": 47,
+  "longitude": 29
+ },
+ "VN": {
+  "name": "Vietnam",
+  "population": 101598527,
+  "region": "Asia",
+  "latitude": 16.16666666,
+  "longitude": 107.83333333
+ },
+ "PK": {
+  "name": "Pakistan",
+  "population": 255219554,
+  "region": "Asia",
+  "latitude": 30,
+  "longitude": 70
+ },
+ "SG": {
+  "name": "Singapore",
+  "population": 6111175,
+  "region": "Asia",
+  "latitude": 1.36666666,
+  "longitude": 103.8
+ },
+ "HR": {
+  "name": "Croatia",
+  "population": 3876200,
+  "region": "Europe",
+  "latitude": 45.16666666,
+  "longitude": 15.5
+ },
+ "TH": {
+  "name": "Thailand",
+  "population": 71619863,
+  "region": "Asia",
+  "latitude": 15,
+  "longitude": 100
+ },
+ "EC": {
+  "name": "Ecuador",
+  "population": 18289896,
+  "region": "Americas",
+  "latitude": -2,
+  "longitude": -77.5
+ },
+ "JO": {
+  "name": "Jordan",
+  "population": 11520684,
+  "region": "Asia",
+  "latitude": 31,
+  "longitude": 36
+ },
+ "LT": {
+  "name": "Lithuania",
+  "population": 2888774,
+  "region": "Europe",
+  "latitude": 56,
+  "longitude": 24
+ },
+ "MX": {
+  "name": "Mexico",
+  "population": 131946900,
+  "region": "Americas",
+  "latitude": 23,
+  "longitude": -102
+ },
+ "TR": {
+  "name": "Türkiye",
+  "population": 85878556,
+  "region": "Asia",
+  "latitude": 39,
+  "longitude": 35
+ },
+ "CL": {
+  "name": "Chile",
+  "population": 19859921,
+  "region": "Americas",
+  "latitude": -30,
+  "longitude": -71
+ },
+ "HK": {
+  "name": "Hong Kong",
+  "population": 7498900,
+  "region": "Asia",
+  "latitude": 22.267,
+  "longitude": 114.188
+ },
+ "NI": {
+  "name": "Nicaragua",
+  "population": 7007502,
+  "region": "Americas",
+  "latitude": 13,
+  "longitude": -85
+ },
+ "TW": {
+  "name": "Taiwan",
+  "population": 23503349,
+  "region": "Asia",
+  "latitude": 23.5,
+  "longitude": 121
+ },
+ "AE": {
+  "name": "United Arab Emirates",
+  "population": 11513149,
+  "region": "Asia",
+  "latitude": 24,
+  "longitude": 54
+ },
+ "IR": {
+  "name": "Iran",
+  "population": 92417681,
+  "region": "Asia",
+  "latitude": 32,
+  "longitude": 53
+ },
+ "MY": {
+  "name": "Malaysia",
+  "population": 35977838,
+  "region": "Asia",
+  "latitude": 2.5,
+  "longitude": 112.5
+ },
+ "NG": {
+  "name": "Nigeria",
+  "population": 237527782,
+  "region": "Africa",
+  "latitude": 10,
+  "longitude": 8
+ },
+ "GE": {
+  "name": "Georgia",
+  "population": 3935766,
+  "region": "Asia",
+  "latitude": 42,
+  "longitude": 43.5
+ },
+ "TN": {
+  "name": "Tunisia",
+  "population": 12348573,
+  "region": "Africa",
+  "latitude": 34,
+  "longitude": 9
+ },
+ "AM": {
+  "name": "Armenia",
+  "population": 3086700,
+  "region": "Asia",
+  "latitude": 40,
+  "longitude": 45
+ },
+ "BO": {
+  "name": "Bolivia",
+  "population": 12581843,
+  "region": "Americas",
+  "latitude": -17,
+  "longitude": -65
+ },
+ "JM": {
+  "name": "Jamaica",
+  "population": 2837077,
+  "region": "Americas",
+  "latitude": 18.25,
+  "longitude": -77.5
+ },
+ "LK": {
+  "name": "Sri Lanka",
+  "population": 21756000,
+  "region": "Asia",
+  "latitude": 7,
+  "longitude": 81
+ },
+ "MA": {
+  "name": "Morocco",
+  "population": 38430770,
+  "region": "Africa",
+  "latitude": 32,
+  "longitude": -5
+ },
+ "EG": {
+  "name": "Egypt",
+  "population": 118365995,
+  "region": "Africa",
+  "latitude": 27,
+  "longitude": 30
+ },
+ "LU": {
+  "name": "Luxembourg",
+  "population": 686970,
+  "region": "Europe",
+  "latitude": 49.75,
+  "longitude": 6.16666666
+ },
+ "SA": {
+  "name": "Saudi Arabia",
+  "population": 36973555,
+  "region": "Asia",
+  "latitude": 25,
+  "longitude": 45
+ },
+ "UY": {
+  "name": "Uruguay",
+  "population": 3384688,
+  "region": "Americas",
+  "latitude": -33,
+  "longitude": -56
+ },
+ "VE": {
+  "name": "Venezuela",
+  "population": 28516896,
+  "region": "Americas",
+  "latitude": 8,
+  "longitude": -66
+ },
+ "AF": {
+  "name": "Afghanistan",
+  "population": 43844111,
+  "region": "Asia",
+  "latitude": 33,
+  "longitude": 65
+ },
+ "BD": {
+  "name": "Bangladesh",
+  "population": 175686899,
+  "region": "Asia",
+  "latitude": 24,
+  "longitude": 90
+ },
+ "BF": {
+  "name": "Burkina Faso",
+  "population": 24074580,
+  "region": "Africa",
+  "latitude": 13,
+  "longitude": -2
+ },
+ "CU": {
+  "name": "Cuba",
+  "population": 10937203,
+  "region": "Americas",
+  "latitude": 21.5,
+  "longitude": -80
+ },
+ "KE": {
+  "name": "Kenya",
+  "population": 57532493,
+  "region": "Africa",
+  "latitude": 1,
+  "longitude": 38
+ },
+ "ME": {
+  "name": "Montenegro",
+  "population": 623129,
+  "region": "Europe",
+  "latitude": 42.5,
+  "longitude": 19.3
+ },
+ "MU": {
+  "name": "Mauritius",
+  "population": 1243741,
+  "region": "Africa",
+  "latitude": -20.28333333,
+  "longitude": 57.55
+ },
+ "PR": {
+  "name": "Puerto Rico",
+  "population": 3184835,
+  "region": "Americas",
+  "latitude": 18.25,
+  "longitude": -66.5
+ },
+ "UG": {
+  "name": "Uganda",
+  "population": 51384894,
+  "region": "Africa",
+  "latitude": 1,
+  "longitude": 32
+ },
+ "BA": {
+  "name": "Bosnia and Herzegovina",
+  "population": 3140095,
+  "region": "Europe",
+  "latitude": 44,
+  "longitude": 18
+ },
+ "DZ": {
+  "name": "Algeria",
+  "population": 47435312,
+  "region": "Africa",
+  "latitude": 28,
+  "longitude": 3
+ },
+ "ET": {
+  "name": "Ethiopia",
+  "population": 135472051,
+  "region": "Africa",
+  "latitude": 8,
+  "longitude": 38
+ },
+ "IS": {
+  "name": "Iceland",
+  "population": 392404,
+  "region": "Europe",
+  "latitude": 65,
+  "longitude": -18
+ },
+ "KG": {
+  "name": "Kyrgyzstan",
+  "population": 7343064,
+  "region": "Asia",
+  "latitude": 41,
+  "longitude": 75
+ },
+ "KR": {
+  "name": "South Korea",
+  "population": 51684564,
+  "region": "Asia",
+  "latitude": 37,
+  "longitude": 127.5
+ },
+ "KZ": {
+  "name": "Kazakhstan",
+  "population": 20843754,
+  "region": "Asia",
+  "latitude": 48,
+  "longitude": 68
+ },
+ "MM": {
+  "name": "Myanmar",
+  "population": 54850648,
+  "region": "Asia",
+  "latitude": 22,
+  "longitude": 98
+ },
+ "MT": {
+  "name": "Malta",
+  "population": 579704,
+  "region": "Europe",
+  "latitude": 35.83333333,
+  "longitude": 14.58333333
+ },
+ "NE": {
+  "name": "Niger",
+  "population": 27917831,
+  "region": "Africa",
+  "latitude": 16,
+  "longitude": 8
+ },
+ "NP": {
+  "name": "Nepal",
+  "population": 29618118,
+  "region": "Asia",
+  "latitude": 28,
+  "longitude": 84
+ },
+ "PY": {
+  "name": "Paraguay",
+  "population": 7013078,
+  "region": "Americas",
+  "latitude": -23,
+  "longitude": -58
+ },
+ "TT": {
+  "name": "Trinidad and Tobago",
+  "population": 1367764,
+  "region": "Americas",
+  "latitude": 11,
+  "longitude": -61
+ },
+ "AD": {
+  "name": "Andorra",
+  "population": 82904,
+  "region": "Europe",
+  "latitude": 42.5,
+  "longitude": 1.5
+ },
+ "AZ": {
+  "name": "Azerbaijan",
+  "population": 10246996,
+  "region": "Asia",
+  "latitude": 40.5,
+  "longitude": 47.5
+ },
+ "BH": {
+  "name": "Bahrain",
+  "population": 1600366,
+  "region": "Asia",
+  "latitude": 26,
+  "longitude": 50.55
+ },
+ "BT": {
+  "name": "Bhutan",
+  "population": 796682,
+  "region": "Asia",
+  "latitude": 27.5,
+  "longitude": 90.5
+ },
+ "CI": {
+  "name": "Ivory Coast",
+  "population": 32711547,
+  "region": "Africa",
+  "latitude": 8,
+  "longitude": -5
+ },
+ "CY": {
+  "name": "Cyprus",
+  "population": 1370754,
+  "region": "Europe",
+  "latitude": 35,
+  "longitude": 33
+ },
+ "GH": {
+  "name": "Ghana",
+  "population": 35064272,
+  "region": "Africa",
+  "latitude": 8,
+  "longitude": -2
+ },
+ "GL": {
+  "name": "Greenland",
+  "population": 56831,
+  "region": "Americas",
+  "latitude": 72,
+  "longitude": -40
+ },
+ "IQ": {
+  "name": "Iraq",
+  "population": 47020774,
+  "region": "Asia",
+  "latitude": 33,
+  "longitude": 44
+ },
+ "KW": {
+  "name": "Kuwait",
+  "population": 4865298,
+  "region": "Asia",
+  "latitude": 29.5,
+  "longitude": 45.75
+ },
+ "LB": {
+  "name": "Lebanon",
+  "population": 5849421,
+  "region": "Asia",
+  "latitude": 33.83333333,
+  "longitude": 35.83333333
+ },
+ "MG": {
+  "name": "Madagascar",
+  "population": 32740678,
+  "region": "Africa",
+  "latitude": -20,
+  "longitude": 47
+ },
+ "NC": {
+  "name": "New Caledonia",
+  "population": 295333,
+  "region": "Oceania",
+  "latitude": -21.5,
+  "longitude": 165.5
+ },
+ "OM": {
+  "name": "Oman",
+  "population": 5494691,
+  "region": "Asia",
+  "latitude": 21,
+  "longitude": 57
+ },
+ "PA": {
+  "name": "Panama",
+  "population": 4571189,
+  "region": "Americas",
+  "latitude": 9,
+  "longitude": -80
+ },
+ "RE": {
+  "name": "Réunion",
+  "population": 889679,
+  "region": "Africa",
+  "latitude": -21.15,
+  "longitude": 55.5
+ },
+ "RW": {
+  "name": "Rwanda",
+  "population": 14569341,
+  "region": "Africa",
+  "latitude": -2,
+  "longitude": 30
+ },
+ "SN": {
+  "name": "Senegal",
+  "population": 18931966,
+  "region": "Africa",
+  "latitude": 14,
+  "longitude": -14
+ },
+ "SR": {
+  "name": "Suriname",
+  "population": 639850,
+  "region": "Americas",
+  "latitude": 4,
+  "longitude": -56
+ },
+ "SY": {
+  "name": "Syria",
+  "population": 25620427,
+  "region": "Asia",
+  "latitude": 35,
+  "longitude": 38
+ },
+ "SZ": {
+  "name": "Eswatini",
+  "population": 1256174,
+  "region": "Africa",
+  "latitude": -26.5,
+  "longitude": 31.5
+ },
+ "UM": {
+  "name": "United States Minor Outlying Islands",
+  "population": 0,
+  "region": "Americas",
+  "latitude": 19.3,
+  "longitude": 166.633333
+ },
+ "VG": {
+  "name": "British Virgin Islands",
+  "population": 39732,
+  "region": "Americas",
+  "latitude": 18.431383,
+  "longitude": -64.62305
+ },
+ "VI": {
+  "name": "United States Virgin Islands",
+  "population": 103792,
+  "region": "Americas",
+  "latitude": 18.35,
+  "longitude": -64.933333
+ },
+ "YE": {
+  "name": "Yemen",
+  "population": 41773878,
+  "region": "Asia",
+  "latitude": 15,
+  "longitude": 48
+ }
+}

@@ -9,7 +9,7 @@ import s from './charts.module.css'
 
 const MARGIN = { top: 14, right: 52, bottom: 30, left: 44 }
 type Point = [number, number]
-const compact = (v: number) => (v >= 1000 ? `${v / 1000}k` : String(v))
+const compact = (v: number) => (v >= 1e6 ? `${v / 1e6}M` : v >= 1000 ? `${v / 1000}k` : String(v))
 
 const readable = (v: number | null) => (v === null ? 'unknown' : formatNumber(v))
 

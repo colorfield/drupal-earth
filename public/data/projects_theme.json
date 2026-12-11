@@ -1,1 +1,555 @@
-[{"title": "TB Nucleus", "7.x": "4289", "total": 4289}, {"title": "BlueMasters", "6.x": "97", "7.x": "4217", "8.x": "32", "total": 4346}, {"title": "Premium Responsive", "7.x": "4619", "total": 4619}, {"title": "Business Responsive Theme", "7.x": "3176", "8.x": "1881", "total": 5057}, {"title": "Corolla", "6.x": "101", "7.x": "4938", "8.x": "327", "total": 5366}, {"title": "Radix", "7.x": "3830", "8.x": "1671", "total": 5501}, {"title": "Ember", "7.x": "5839", "total": 5839}, {"title": "Professional Theme", "7.x": "5607", "8.x": "289", "total": 5896}, {"title": "Fusion", "6.x": "1913", "7.x": "4292", "8.x": "5", "total": 6210}, {"title": "Pixture Reloaded", "6.x": "445", "7.x": "4692", "8.x": "1125", "total": 6262}, {"title": "Skeleton", "7.x": "6249", "8.x": "73", "total": 6322}, {"title": "Bootstrap Business", "7.x": "5107", "8.x": "1906", "total": 7013}, {"title": "Marinelli", "6.x": "538", "7.x": "6552", "8.x": "73", "total": 7163}, {"title": "Responsive Bartik D7", "7.x": "7545", "total": 7545}, {"title": "ZURB Foundation", "7.x": "5006", "8.x": "4143", "total": 9149}, {"title": "Business", "7.x": "7325", "8.x": "1851", "total": 9176}, {"title": "Danland", "6.x": "701", "7.x": "7177", "8.x": "1753", "total": 9631}, {"title": "MAYO", "7.x": "7277", "8.x": "2560", "total": 9837}, {"title": "Barrio", "7.x": "1849", "8.x": "9445", "total": 11294}, {"title": "Nexus Theme", "7.x": "8154", "8.x": "3283", "total": 11437}, {"title": "Shiny (Administration theme)", "7.x": "12030", "total": 12030}, {"title": "Rubik", "6.x": "734", "7.x": "11428", "total": 12162}, {"title": "Corporate Clean", "7.x": "12516", "total": 12516}, {"title": "Tao", "6.x": "816", "7.x": "13867", "total": 14683}, {"title": "AdaptiveTheme", "6.x": "215", "7.x": "39817", "8.x": "6239", "total": 46271}, {"title": "Omega", "6.x": "153", "7.x": "57111", "8.x": "832", "total": 58096}, {"title": "Zen", "6.x": "5093", "7.x": "62573", "8.x": "699", "total": 68365}, {"title": "Adminimal - Responsive Administration Theme", "7.x": "75428", "8.x": "28356", "total": 103784}, {"title": "Bootstrap", "7.x": "106293", "8.x": "57146", "total": 163439}]
+[
+ {
+  "title": "Gin Admin Theme",
+  "8.x+": 133005,
+  "total": 133005
+ },
+ {
+  "title": "Stable",
+  "8.x+": 84782,
+  "total": 84782
+ },
+ {
+  "title": "Bootstrap",
+  "7.x": 26746,
+  "8.x+": 53085,
+  "total": 79831
+ },
+ {
+  "title": "Seven",
+  "6.x": 41,
+  "8.x+": 52104,
+  "total": 52145
+ },
+ {
+  "title": "Classy",
+  "8.x+": 49866,
+  "total": 49866
+ },
+ {
+  "title": "Barrio Bootstrap 5 & Bootstrap 6 Theme",
+  "7.x": 513,
+  "8.x+": 41794,
+  "total": 42307
+ },
+ {
+  "title": "Adminimal - Responsive Administration Theme",
+  "7.x": 18162,
+  "8.x+": 17219,
+  "total": 35381
+ },
+ {
+  "title": "Bootstrap5",
+  "8.x+": 25820,
+  "total": 25820
+ },
+ {
+  "title": "Bartik",
+  "7.x": 9,
+  "8.x+": 25525,
+  "total": 25534
+ },
+ {
+  "title": "Zen",
+  "6.x": 980,
+  "7.x": 13147,
+  "8.x+": 266,
+  "total": 14393
+ },
+ {
+  "title": "Easy Email Theme",
+  "8.x+": 12622,
+  "total": 12622
+ },
+ {
+  "title": "radix",
+  "7.x": 1240,
+  "8.x+": 9781,
+  "total": 11021
+ },
+ {
+  "title": "Omega",
+  "6.x": 8,
+  "7.x": 10190,
+  "8.x+": 178,
+  "total": 10376
+ },
+ {
+  "title": "AdaptiveTheme",
+  "6.x": 49,
+  "7.x": 6928,
+  "8.x+": 3059,
+  "total": 10036
+ },
+ {
+  "title": "Aristotle",
+  "8.x+": 9173,
+  "total": 9173
+ },
+ {
+  "title": "Stable 9",
+  "8.x+": 5862,
+  "total": 5862
+ },
+ {
+  "title": "Mercury Theme",
+  "8.x+": 5356,
+  "total": 5356
+ },
+ {
+  "title": "Tara - Modern Drupal 8, 9, 10, 11 Theme",
+  "8.x+": 4280,
+  "total": 4280
+ },
+ {
+  "title": "Bootstrap4",
+  "7.x": 38,
+  "8.x+": 4045,
+  "total": 4083
+ },
+ {
+  "title": "ZURB Foundation",
+  "7.x": 937,
+  "8.x+": 2758,
+  "total": 3695
+ },
+ {
+  "title": "Corporate Clean",
+  "7.x": 2705,
+  "8.x+": 417,
+  "total": 3122
+ },
+ {
+  "title": "DXPR Theme | AI Drupal Theme | Low-code Drupal 11 Bootstrap 5 Theme",
+  "7.x": 39,
+  "8.x+": 3050,
+  "total": 3089
+ },
+ {
+  "title": "Tao",
+  "6.x": 115,
+  "7.x": 2874,
+  "total": 2989
+ },
+ {
+  "title": "Bootstrap Italia",
+  "8.x+": 2830,
+  "total": 2830
+ },
+ {
+  "title": "Solo",
+  "8.x+": 2655,
+  "total": 2655
+ },
+ {
+  "title": "Rubik",
+  "6.x": 110,
+  "7.x": 2518,
+  "total": 2628
+ },
+ {
+  "title": "W3CSS Theme",
+  "8.x+": 2501,
+  "total": 2501
+ },
+ {
+  "title": "Drupal CMS Olivero",
+  "8.x+": 2383,
+  "total": 2383
+ },
+ {
+  "title": "Shiny (Administration theme)",
+  "7.x": 2272,
+  "total": 2272
+ },
+ {
+  "title": "Byte (theme)",
+  "8.x+": 2231,
+  "total": 2231
+ },
+ {
+  "title": "Danland",
+  "6.x": 69,
+  "7.x": 1528,
+  "8.x+": 610,
+  "total": 2207
+ },
+ {
+  "title": "Bootstrap 5 - SASS Starter Kit",
+  "8.x+": 2185,
+  "total": 2185
+ },
+ {
+  "title": "Acquia Claro",
+  "8.x+": 2085,
+  "total": 2085
+ },
+ {
+  "title": "Bootstrap Business",
+  "7.x": 1262,
+  "8.x+": 749,
+  "total": 2011
+ },
+ {
+  "title": "Business",
+  "7.x": 1565,
+  "8.x+": 412,
+  "total": 1977
+ },
+ {
+  "title": "Business Responsive Zymphonies Theme ",
+  "7.x": 814,
+  "8.x+": 1087,
+  "total": 1901
+ },
+ {
+  "title": "The X - Drupal 8, 9, 10 and 11 Base Theme",
+  "8.x+": 1878,
+  "total": 1878
+ },
+ {
+  "title": "Zero Point",
+  "6.x": 113,
+  "7.x": 736,
+  "8.x+": 927,
+  "total": 1776
+ },
+ {
+  "title": "MAYO",
+  "7.x": 1379,
+  "8.x+": 364,
+  "total": 1743
+ },
+ {
+  "title": "Nexus Theme",
+  "7.x": 1326,
+  "8.x+": 345,
+  "total": 1671
+ },
+ {
+  "title": "Base USWDS - United States Web Design System",
+  "8.x+": 1590,
+  "total": 1590
+ },
+ {
+  "title": "Haven (theme)",
+  "8.x+": 1519,
+  "total": 1519
+ },
+ {
+  "title": "Responsive Bartik D7",
+  "7.x": 1422,
+  "total": 1422
+ },
+ {
+  "title": "Skeleton",
+  "7.x": 1398,
+  "8.x+": 9,
+  "total": 1407
+ },
+ {
+  "title": "Marinelli",
+  "6.x": 83,
+  "7.x": 1260,
+  "8.x+": 21,
+  "total": 1364
+ },
+ {
+  "title": "Professional Theme",
+  "7.x": 1305,
+  "8.x+": 49,
+  "total": 1354
+ },
+ {
+  "title": "Basic",
+  "6.x": 49,
+  "7.x": 443,
+  "8.x+": 817,
+  "total": 1309
+ },
+ {
+  "title": "Startup Growth Lite",
+  "7.x": 925,
+  "8.x+": 322,
+  "total": 1247
+ },
+ {
+  "title": "Fusion",
+  "6.x": 316,
+  "7.x": 893,
+  "total": 1209
+ },
+ {
+  "title": "Pixture Reloaded",
+  "6.x": 77,
+  "7.x": 930,
+  "8.x+": 199,
+  "total": 1206
+ },
+ {
+  "title": "Venture Theme",
+  "7.x": 1186,
+  "total": 1186
+ },
+ {
+  "title": "Belgrade",
+  "8.x+": 1185,
+  "total": 1185
+ },
+ {
+  "title": "AMP Theme",
+  "7.x": 295,
+  "8.x+": 855,
+  "total": 1150
+ },
+ {
+  "title": "Drupal8 Zymphonies Theme",
+  "8.x+": 1147,
+  "total": 1147
+ },
+ {
+  "title": "Vani - Modern Drupal 8, 9, 10, 11 Theme",
+  "8.x+": 1104,
+  "total": 1104
+ },
+ {
+  "title": "Corolla",
+  "6.x": 28,
+  "7.x": 989,
+  "8.x+": 63,
+  "total": 1080
+ },
+ {
+  "title": "LocalGov Base",
+  "8.x+": 938,
+  "total": 938
+ },
+ {
+  "title": "Showcase Lite",
+  "8.x+": 897,
+  "total": 897
+ },
+ {
+  "title": "TB Nucleus",
+  "7.x": 894,
+  "total": 894
+ },
+ {
+  "title": "Creative Responsive Theme",
+  "7.x": 275,
+  "8.x+": 604,
+  "total": 879
+ },
+ {
+  "title": "Framework",
+  "6.x": 40,
+  "7.x": 819,
+  "total": 859
+ },
+ {
+  "title": "BlueMasters",
+  "6.x": 16,
+  "7.x": 805,
+  "8.x+": 18,
+  "total": 839
+ },
+ {
+  "title": "Ember",
+  "7.x": 829,
+  "total": 829
+ },
+ {
+  "title": "SimpleCorp",
+  "7.x": 814,
+  "total": 814
+ },
+ {
+  "title": "Freelancer Zymphonies Theme",
+  "8.x+": 764,
+  "total": 764
+ },
+ {
+  "title": "Lexus Zymphonies Theme",
+  "7.x": 762,
+  "total": 762
+ },
+ {
+  "title": "Material base",
+  "7.x": 53,
+  "8.x+": 709,
+  "total": 762
+ },
+ {
+  "title": "UI Suite Bootstrap",
+  "8.x+": 760,
+  "total": 760
+ },
+ {
+  "title": "Mediteran administrator",
+  "8.x+": 754,
+  "total": 754
+ },
+ {
+  "title": "U.S. Web Design System (USWDS)",
+  "7.x": 5,
+  "8.x+": 735,
+  "total": 740
+ },
+ {
+  "title": "BootBase",
+  "8.x+": 715,
+  "total": 715
+ },
+ {
+  "title": "Zircon",
+  "7.x": 328,
+  "8.x+": 355,
+  "total": 683
+ },
+ {
+  "title": "Multipurpose Theme",
+  "7.x": 667,
+  "total": 667
+ },
+ {
+  "title": "BaseCore",
+  "8.x+": 666,
+  "total": 666
+ },
+ {
+  "title": "LocalGov Scarfolk",
+  "8.x+": 649,
+  "total": 649
+ },
+ {
+  "title": "Premium Responsive",
+  "7.x": 639,
+  "total": 639
+ },
+ {
+  "title": "Emulsify",
+  "8.x+": 631,
+  "total": 631
+ },
+ {
+  "title": "UI Suite DaisyUI",
+  "8.x+": 625,
+  "total": 625
+ },
+ {
+  "title": "Visually Impaired Support (theme)",
+  "7.x": 288,
+  "8.x+": 319,
+  "total": 607
+ },
+ {
+  "title": "Omega Kickstart",
+  "7.x": 585,
+  "total": 585
+ },
+ {
+  "title": "Sky",
+  "6.x": 71,
+  "7.x": 510,
+  "total": 581
+ },
+ {
+  "title": "Mahi - Modern Multi-purpose Drupal 9, 10, 11 Theme",
+  "8.x+": 565,
+  "total": 565
+ },
+ {
+  "title": "Responsive Blog",
+  "7.x": 536,
+  "total": 536
+ },
+ {
+  "title": "Best Responsive",
+  "7.x": 530,
+  "total": 530
+ },
+ {
+  "title": "XARA - Modern Multipurpose Drupal 8, 9, 10, 11 Theme",
+  "8.x+": 527,
+  "total": 527
+ },
+ {
+  "title": "Aurora",
+  "6.x": 6,
+  "7.x": 513,
+  "total": 519
+ },
+ {
+  "title": "Corporate Lite",
+  "8.x+": 519,
+  "total": 519
+ },
+ {
+  "title": "Drupal 8 Parallax Theme",
+  "8.x+": 518,
+  "total": 518
+ },
+ {
+  "title": "Impact Theme",
+  "7.x": 514,
+  "total": 514
+ },
+ {
+  "title": "Medical Zymphonies Theme",
+  "7.x": 506,
+  "total": 506
+ },
+ {
+  "title": "Thunder Admin Theme",
+  "8.x+": 487,
+  "total": 487
+ },
+ {
+  "title": "Edu X - Education Drupal 8, 9, 10, 11 Theme",
+  "8.x+": 460,
+  "total": 460
+ },
+ {
+  "title": "mothership",
+  "7.x": 440,
+  "total": 440
+ },
+ {
+  "title": "Responsive Green",
+  "7.x": 415,
+  "total": 415
+ },
+ {
+  "title": "Mix and Match",
+  "6.x": 38,
+  "7.x": 365,
+  "total": 403
+ },
+ {
+  "title": "Genesis",
+  "6.x": 36,
+  "7.x": 361,
+  "total": 397
+ },
+ {
+  "title": "Great Zymphonies Theme",
+  "8.x+": 392,
+  "total": 392
+ },
+ {
+  "title": "Parallax Zymphonies Theme",
+  "7.x": 387,
+  "total": 387
+ },
+ {
+  "title": "UIkit",
+  "7.x": 74,
+  "8.x+": 313,
+  "total": 387
+ },
+ {
+  "title": " Drupal Admin LTE theme",
+  "8.x+": 385,
+  "total": 385
+ }
+]

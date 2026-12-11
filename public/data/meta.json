@@ -1,1 +1,8 @@
-{ "snapshot": "2020-05-01", "distance": { "km": 19996, "from": "AR", "to": "CN" } }
+{
+ "snapshot": "2026-12-10",
+ "distance": {
+  "km": 19899,
+  "from": "PY",
+  "to": "TW"
+ }
+}

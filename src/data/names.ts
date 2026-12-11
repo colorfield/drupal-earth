@@ -26,6 +26,8 @@ const CONTRIBUTION_LABELS: Record<string, string> = {
   irc: 'IRC',
   drupalorg: 'Drupal.org',
   drupalcon: 'DrupalCon',
+  stackexchange: 'Stack Exchange',
+  'drupalcon-north-america-2021-individual-sponsor': 'DrupalCon North America 2021 sponsor',
   'discover-drupal-mentor': 'Discover Drupal mentor',
 }
 
@@ -39,6 +41,7 @@ const EVENT_CITIES: Record<string, string> = {
   losangeles: 'Los Angeles',
   neworleans: 'New Orleans',
   latinamerica: 'Latin America',
+  northamerica: 'North America',
   szeged_hungary: 'Szeged',
   oscms: 'OSCMS Summit',
 }

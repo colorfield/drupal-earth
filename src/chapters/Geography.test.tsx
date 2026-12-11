@@ -79,3 +79,15 @@ test('the hero has a slot for the globe', async () => {
   const { container } = await renderWithData(<Geography />)
   expect(container.querySelector('[data-globe-slot]')).toBeInTheDocument()
 })
+test('a territory without residents has no ratio', async () => {
+  const dataset = realDataset()
+  const [first, ...others] = dataset.countries
+  const empty = { ...first, code: 'UM', name: 'Empty islands', population: 0, perMillion: 0, contributors: 1 }
+  render(
+    <DataProvider loader={async () => ({ ...dataset, countries: [...others.slice(0, 5), empty] })}>
+      <Geography />
+    </DataProvider>,
+  )
+  await userEvent.click(await screen.findByRole('tab', { name: 'Per million' }))
+  expect(countryRows()[5]).toHaveTextContent('06Empty islands—')
+})

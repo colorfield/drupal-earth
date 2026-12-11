@@ -15,7 +15,8 @@ const ORDERS: { id: Order; label: string }[] = [
   { id: 'count', label: 'Contributors' },
   { id: 'perMillion', label: 'Per million' },
 ]
-const oneDecimal = (value: number) => value.toFixed(1)
+/** A territory without permanent residents has no ratio. */
+const oneDecimal = (value: number) => (value > 0 ? value.toFixed(1) : '—')
 
 /** Where contributors live: the headline figures, the globe, the country ranking and the continents. */
 export function Geography() {
