@@ -20,10 +20,10 @@ Nothing is written if a file would lose more than 20% of its content, which usua
 
 | File | Source |
 | --- | --- |
-| `core_users.json` | The people credited in the commit messages of [Drupal core](https://git.drupalcode.org/project/drupal), then their public profile in the [Drupal.org API](https://www.drupal.org/drupalorg/docs/apis/rest-and-other-apis). Only the fields that are counted are kept. |
-| `projects_*.json` | Every published module, theme and distribution in the Drupal.org API, ordered by the number of sites that use it. The first 100 are published. |
+| `core_users.json` | The people credited in the commit messages of [Drupal core](https://git.drupalcode.org/project/drupal), then their public profile in the [Drupal.org API](https://www.drupal.org/drupalorg/docs/apis/rest-and-other-apis). Only the fields that are counted are kept. Names that match no account are not counted: many are former names of people who already are. |
+| `projects_*.json` | Every published module, theme and distribution in the Drupal.org API, ordered by the number of sites that use it. The first 100 are published, from 10 sites up. |
 | `core_project.json` | The usage page of Drupal core, see below. |
-| `countries.json` | [mledoze/countries](https://github.com/mledoze/countries) for names and coordinates, the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL) for populations, and `input/population.json` for the territories it does not cover. |
+| `countries.json` | [mledoze/countries](https://github.com/mledoze/countries) for names and coordinates, the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL) for populations, and `input/population.json` for the territories it does not cover (Réunion: Wikidata, 2023). |
 | `meta.json` | The date of the oldest data in the snapshot, and the two countries of contributors whose centers are the farthest apart. |
 
 ## Core usage: one step by hand

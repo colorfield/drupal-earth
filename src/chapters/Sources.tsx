@@ -41,9 +41,10 @@ export function Sources() {
           <dt>Contributors</dt>
           <dd>
             Everyone credited in the commit messages of{' '}
-            <a href="https://git.drupalcode.org/project/drupal">Drupal core</a>. Their public profiles
-            (country, languages, contribution types, industry, events, account creation) come from the{' '}
-            <a href={DRUPAL_API}>Drupal.org API</a>.
+            <a href="https://git.drupalcode.org/project/drupal">Drupal core</a> under a name that matches a
+            Drupal.org account. Names without an account are left out: many are former names of people who are
+            already counted. The public profiles (country, languages, contribution types, industry, events,
+            account creation) come from the <a href={DRUPAL_API}>Drupal.org API</a>.
           </dd>
           <dt>Countries</dt>
           <dd>

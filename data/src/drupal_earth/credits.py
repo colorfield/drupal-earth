@@ -9,7 +9,7 @@ from pathlib import Path
 REPOSITORY = "https://git.drupalcode.org/project/drupal.git"
 
 # Since 2025: one "By: name" line per person, under the subject.
-TRAILER = re.compile(r"^By: *(\S.*?)\s*$", re.M)
+TRAILER = re.compile(r"^By: *@?(\S.*?)\s*$", re.M)
 # Before: "Issue #123 by name, name: What changed", with variations over twenty years. The credit
 # comes right after the issue number (or the security advisory), never later in the sentence.
 SUBJECT = re.compile(
@@ -21,9 +21,12 @@ SUBJECT = re.compile(
         )""",
     re.I | re.X | re.M,
 )
-SEPARATOR = re.compile(r"\s*[,|&]\s*(?:and\s+)?|\s+(?:and|/)\s+", re.I)
+SEPARATOR = re.compile(r"\s*[,|&/]\s*(?:and\s+)?|\s+and\s+", re.I)
 # What some messages add after a name: "dww (with some modifications)", "Damien Tournoud et al".
-ASIDE = re.compile(r"\s*\(.*$|\s+et\s+al\b.*$|;.*$", re.I)
+ASIDE = re.compile(r"\s*\(.*$|(?:^|\s+)et\s+al{1,2}\b.*$|;.*$", re.I)
+# "tested by catch", "follow-up by sun": the name is what comes last.
+ROLE = re.compile(r"^.*\bby\s+", re.I)
+CROWD = re.compile(r"\b(?:people|contributors|testers|team|many|several)\b", re.I)
 NOBODY = {"", "me", "myself", "others", "many others", "anonymous"}
 # Longer than this it is a sentence that followed the names after a comma.
 MOST_WORDS = 4
@@ -37,13 +40,16 @@ def credited(message: str) -> list[str]:
     if not match:
         return []
     names = (
-        ASIDE.sub("", name).strip(" .")
+        ROLE.sub("", ASIDE.sub("", name)).strip(" .@")
         for name in SEPARATOR.split(match["names"] or match["patch"] or match["advisory"])
     )
     return [
         name
         for name in names
-        if name.lower() not in NOBODY and "#" not in name and len(name.split()) <= MOST_WORDS
+        if name.lower() not in NOBODY
+        and "#" not in name
+        and not CROWD.search(name)
+        and len(name.split()) <= MOST_WORDS
     ]
 
 

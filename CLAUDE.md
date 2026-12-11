@@ -36,6 +36,7 @@ uv run ruff check . && uv run ruff format .
 - **Core usage needs a browser.** The usage page refuses scripts: run `data/core_usage_table.js` in the page's console and save the result in `data/input/core_usage_table.json`.
 - **Unknown is not zero.** Drupal.org no longer publishes the usage of 5.x to 7.x, so those versions are left out of the rows of 2021 and later, except the last. A missing version becomes `null` in the app, and `LineChart` bridges it with a dashed line.
 - **`8.x+` in the project files** groups Drupal 8 and later. A project branch such as `6.3.x` is the project's own version and runs on Drupal 8 or later; only `7.x-3.x` style branches name a version of Drupal.
+- **Only accounts are counted.** A credited name without a Drupal.org account is often the former name of someone already counted, so it is left out of `totalUsers`.
 - The API answers 503 when projects are sorted by download count, so every project is fetched and ranked by usage.
 - A new major of Drupal needs no change, in the pipeline or in the app.
 

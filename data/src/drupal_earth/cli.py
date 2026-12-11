@@ -18,6 +18,7 @@ RAW = DATA / "output"
 INPUT = DATA / "input"
 PUBLIC = DATA.parent / "public" / "data"
 PROJECTS_SHOWN = 100
+FEWEST_SITES = 10
 
 
 def _read(name: str) -> Any:
@@ -58,10 +59,12 @@ async def refresh(*, max_age: int, concurrency: int) -> dict[str, Any]:
             with Cache(RAW / f"{kind}s.jsonl", max_age) as cache:
                 rows = await sources.projects(api, kind, cache, _progress)
                 dates += cache.dates
-            files[f"projects_{kind}.json"] = top_projects(rows, PROJECTS_SHOWN)
+            files[f"projects_{kind}.json"] = top_projects(rows, PROJECTS_SHOWN, FEWEST_SITES)
         with Cache(RAW / "profiles.jsonl", max_age) as cache:
             people = await sources.profiles(api, names, cache, _progress)
             dates += cache.dates
+        unknown = sum(person is None for person in people.values())
+        print(f"  {unknown} names match no account and are not counted", file=sys.stderr)
         now = await sources.core_usage_now(api)
         places = await sources.countries(api)
 

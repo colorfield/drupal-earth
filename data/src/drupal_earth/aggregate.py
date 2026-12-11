@@ -25,11 +25,11 @@ def _is_past(event: str, year: int) -> bool:
 
 def aggregate_profiles(people: dict[str, dict[str, Any] | None], year: int) -> dict[str, Any]:
     """
-    Counts per profile field. `totalUsers` is everyone credited: each account once, even when it was
-    credited under several names, plus the names without an account.
+    Counts per profile field. `totalUsers` is the number of accounts, each counted once even when it
+    was credited under several names. Names without an account are left out: many are the former name
+    of someone who is already counted, and nothing tells which.
     """
     accounts = list({person["uid"]: person for person in people.values() if person}.values())
-    without_account = sum(person is None for person in people.values())
 
     def each(field: str) -> list[str]:
         return [value for person in accounts for value in person[field]]
@@ -42,7 +42,7 @@ def aggregate_profiles(people: dict[str, dict[str, Any] | None], year: int) -> d
         "industries": _counts(each("industries")),
         "contributions": _counts(each("contributions")),
         "events": _counts([event for event in each("events") if _is_past(event, year)]),
-        "totalUsers": len(accounts) + without_account,
+        "totalUsers": len(accounts),
     }
 
 
@@ -52,14 +52,14 @@ def drupal_version(branch: str) -> str:
     return f"{match[1]}.x" if match and int(match[1]) < 8 else MODERN
 
 
-def top_projects(projects: list[dict[str, Any]], size: int) -> list[dict[str, Any]]:
+def top_projects(projects: list[dict[str, Any]], size: int, at_least: int = 1) -> list[dict[str, Any]]:
     """The most installed projects, with their usage per version of Drupal."""
     rows = []
     for project in projects:
         versions: Counter[str] = Counter()
         for branch, sites in project["usage"].items():
             versions[drupal_version(branch)] += int(sites)
-        if total := versions.total():
+        if (total := versions.total()) >= at_least:
             split = {version: versions[version] for version in sorted(versions) if versions[version]}
             rows.append({"title": project["title"], **split, "total": total})
     return sorted(rows, key=lambda row: (-row["total"], row["title"]))[:size]

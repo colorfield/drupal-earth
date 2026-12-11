@@ -35,7 +35,8 @@ def test_counts_each_profile_field():
     assert out["contributions"] == {"patches": 1}
     assert out["events"] == {"paris_2009": 1}
     assert out["years"] == {"2010": 2}
-    assert out["totalUsers"] == 3
+    # "gone" may well be the former name of "a" or "b".
+    assert out["totalUsers"] == 2
 
 
 def test_an_account_credited_under_two_names_counts_once():
@@ -90,6 +91,11 @@ def test_projects_are_ranked_by_total_usage():
         {"title": "Small", "8.x+": 5, "total": 5},
     ]
     assert len(top_projects(projects, 1)) == 1
+
+
+def test_a_project_that_hardly_anyone_uses_is_not_ranked():
+    projects = [{"title": "A", "usage": {"1.0.x": 10}}, {"title": "B", "usage": {"1.0.x": 9}}]
+    assert [row["title"] for row in top_projects(projects, 100, at_least=10)] == ["A"]
 
 
 def test_core_usage_joins_the_archive_and_the_current_table():
